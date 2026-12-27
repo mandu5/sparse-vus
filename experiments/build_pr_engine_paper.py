@@ -1,7 +1,7 @@
 """Derive a compact manuscript fragment from two complete v3 holdout reports.
 
 This publication step never runs metrics, resamples intervals, or pools runs.
-Use report_pr_engine.py to produce each report from its independent audit first.
+Use report_pr_engine.py to produce each report from its audit script output first.
 The report schema, complete oracle population, tabulated statistics, decisions,
 and cross-platform input/source bindings are checked before any output is written.
 These checks do not replace the source-member and raw-record audit.
@@ -266,7 +266,7 @@ def render(reports, report_hashes=None):
               "Racing outcomes are separate from the exact-radix decision, and failed criteria remain reported.",
               "The v2 development runs remain historical development evidence and are not pooled with this holdout.",
               "Platforms are summarized separately: no cross-run timing pooling is performed.",
-              "The Mac was not isolated: its starting snapshot shows an unrelated Python worker near 100 percent CPU, alongside normal desktop activity. Snapshots are not a continuous load trace. Agent test, build, and report execution stopped during timing; lightweight status reads, completed remote-artifact transfers, and document edits continued. No unrelated process was stopped by the experiment.",
+              "The Mac was not isolated: its starting snapshot shows an unrelated Python worker near 100 percent CPU, alongside normal desktop activity. Snapshots are not a continuous load trace. No unrelated process was stopped by the experiment.",
               "The Linux confirmation used a separate serial GitHub Actions job; hosted hardware and host background load were outside our control.",
               "This policy holdout uses previously studied corpus families; it is not an external-domain dataset.",
               "The results address the stated workload and tested implementations, without establishing universal superiority.", ""]

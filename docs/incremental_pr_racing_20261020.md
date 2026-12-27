@@ -144,7 +144,7 @@ The new tests cover:
 - 40 seeded comparisons against existing exact evaluation of every model;
 - insertion-order independence and linear-screening policy equivalence.
 
-These are numerical implementation checks. The independent racing audit
+These are numerical implementation checks. The racing audit script
 additionally compares model orders and reported work against exact all-model
 evaluation. Test and benchmark receipts establish the executed scope; this
 document alone does not claim that an unexecuted check passed.

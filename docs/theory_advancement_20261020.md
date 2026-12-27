@@ -505,7 +505,7 @@ Those scratch files are investigation aids, not release artifacts.
 `experiments/verify_width_theory.py` now packages the same finite scope as a
 source-controlled reproducer. It additionally compares every endpoint with
 an independent full-rank direct-ramp construction and checks the three-width
-PR endpoint failure described in the independent review. Its expected
+PR endpoint failure. Its expected
 coverage is 240 label vectors, 960 input cases, 13,776 per-width checks, and
 760 LP comparisons. It writes a JSON receipt including source hashes,
 dependency versions, numerical discrepancies, and counterexample values:

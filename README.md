@@ -16,7 +16,7 @@ which detector is chosen, on 50,002 series and detector pairs. See
 [changelog](CHANGELOG.md).
 
 **[v0.3.0 research release](https://github.com/mandu5/sparse-vus/releases/tag/v0.3.0).**
-Both the Linux and Mac v3 holdouts are complete, with independent audits
+Both the Linux and Mac v3 holdouts are complete, with checks by `audit_pr_engine.py`
 passing all 924 tasks on each platform. The release contains verified Python
 packages, the working manuscript, research and computational archives, and
 SHA-256 provenance. [Release CI](https://github.com/mandu5/sparse-vus/actions/runs/39538283378)
@@ -28,7 +28,7 @@ The target is a pinned official VUS definition, including dynamic label mass
 and expanded-interval existence. The contribution is its exact support-event
 representation and composition with existing ranking techniques. See the
 [event proof](docs/theory.md), [radix argument and prior techniques](docs/radix_prior_art_20261021.md),
-[attribution and licenses](THIRD_PARTY.md), and [working manuscript source](paper/main.tex).
+[attribution and licenses](THIRD_PARTY.md), and [preprint source](paper/preprint/main.tex).
 
 ## Install and use the exact radix APIs
 
@@ -158,6 +158,9 @@ Summaries are in [results/scale_v040](results/scale_v040), code in
 
 ## V3 holdout: audited Linux and Mac results
 
+In the frozen protocols and receipts, “independently audited” refers to
+recomputing results with [the audit script](experiments/audit_pr_engine.py).
+
 The frozen workload contains **308 series from 17 represented families** of
 the original 23-family corpus, with the same three released model score vectors.
 Each task evaluates all three models and returns the best-PR model set,
@@ -176,7 +179,7 @@ recorded an unrelated worker at roughly 100% CPU. That snapshot does not establi
 continuous load throughout the run. Each platform is reported separately;
 earlier versions and cross-platform times are never pooled.
 
-| Platform | Independent audit | Exact-radix primary decision | Maximum exact PR discrepancy |
+| Platform | Script audit | Exact-radix primary decision | Maximum exact PR discrepancy |
 |---|---|---|---:|
 | Hosted Linux x86_64 | PASS, all 924 tasks | PASS | 1.3322676295501878e-15 |
 | Mac arm64 | PASS, all 924 tasks | PASS | 1.5543122344752192e-15 |
@@ -246,12 +249,12 @@ acceptance.
 
 See the complete [Linux report](artifacts/reproductions/linux-pr-engine-39523992616/report.md),
 [machine-readable report](artifacts/reproductions/linux-pr-engine-39523992616/report.json),
-[independent audit](artifacts/reproductions/linux-pr-engine-39523992616/audit.json),
+[script audit](artifacts/reproductions/linux-pr-engine-39523992616/audit.json),
 [raw task records](artifacts/reproductions/linux-pr-engine-39523992616/measurements.jsonl),
 and [report CI receipt](artifacts/reproductions/linux-pr-engine-39523992616/report-ci-receipt.json).
 The corresponding Mac [report](artifacts/pr-engine/mac-holdout/report.md),
 [machine-readable report](artifacts/pr-engine/mac-holdout/report.json),
-[independent audit](artifacts/pr-engine/mac-holdout/audit.json), and
+[script audit](artifacts/pr-engine/mac-holdout/audit.json), and
 [raw task records](artifacts/pr-engine/mac-holdout/measurements.jsonl) retain all cases.
 The [Linux environment receipt](artifacts/reproductions/linux-pr-engine-39523992616/environment.json)
 and [Mac environment receipt](artifacts/pr-engine/mac-holdout/environment.json)
@@ -297,8 +300,7 @@ is **1.65× higher on macOS and 1.49× higher on Linux**. Positive median speed
 ratios occur only at width 300, and total time is still higher there. The
 fixed-tolerance selector is also slower in the median at all tested widths.
 These optional methods support investigation; fewer width queries do not
-imply lower runtime. See the [complete selection results](artifacts/advancement/selection-analysis/analysis.json)
-and [scientific assessment](docs/scientific_review_20261020.md).
+imply lower runtime. See the [complete selection results](artifacts/advancement/selection-analysis/analysis.json).
 
 The first compiled call includes JIT initialization. Inputs must be finite,
 one-dimensional score values, binary labels with both classes, and a
@@ -319,13 +321,12 @@ python experiments/dtaianomaly_adapter.py --fetch
 python experiments/fast_vus_adapter.py --fetch
 python experiments/benchopt_vus_adapter.py --fetch
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 python -m pytest -q
-python experiments/independent_review_check.py
 ```
 
 The main suite includes 1,000 distinct randomized cases, six structured edge
 cases, input validation, independently implemented dense baselines, sampled
 threshold checks, and a real compiled dtaianomaly adapter. Test counts are
-not counts of independent datasets. A separately written check also exercised 1,960 exhaustive tiny-domain cases and 120 additional randomized cases.
+not counts of independent datasets.
 
 ## Reconstruct the completed v3 reports
 
@@ -442,7 +443,7 @@ Machine-readable outcomes live in `artifacts/public_benchmark_receipt.json`
 and `artifacts/analysis_summary.json`; individual paired measurements are in
 `artifacts/public_benchmark.jsonl`. The artifact verification gate enforces finite
 results and numerical agreement, including all external baselines.
-The manuscript reports dense-support slowdowns, approximation error, ranking
+The v0.3.0 manuscript reports dense-support slowdowns, approximation error, ranking
 reversals, and the external-comparison scope. A faster synthetic case alone
 does not establish a better algorithm on every real input.
 
@@ -457,10 +458,19 @@ The public Go `adscore` implementation was executed natively,
 but computes different semantics and is not used as an exact-target speed
 baseline. See `artifacts/native_go_audit.json`.
 
-## Build the manuscript
+## Build the preprint and regenerate earlier results
+
+Build the [preprint](paper/preprint/main.tex) from the recorded summaries:
+
+```bash
+out=$(mktemp -d)
+r=results/scale_v040
+python paper/preprint/build_scale_tex.py "$r/summary.json" "$r/bench_summary.json" "$out" "$r/when.json"
+paper/preprint/build.sh "$out/pdf" "$out"
+```
 
 To regenerate the v3 two-platform fragment and figure from the complete audited
-reports, then typeset the working manuscript:
+reports:
 
 ```bash
 python experiments/build_pr_engine_paper.py \
@@ -470,8 +480,6 @@ python experiments/plot_pr_engine.py \
   --mac artifacts/pr-engine/mac-holdout/report.json \
   --linux artifacts/reproductions/linux-pr-engine-39523992616/report.json \
   --output-prefix paper/figures/pr-only-oracle-ecdf
-cd paper
-tectonic main.tex
 ```
 
 To regenerate the original v0.1.0 tables and figures from recorded measurements, fetch the
@@ -483,12 +491,6 @@ The v3 workflow instead uses [report_pr_engine.py](experiments/report_pr_engine.
 plot/manuscript builders require both complete audited v3 reports and matching
 input identities. All values are derived from the recorded reports; no new
 timings are created by these commands.
-
-The supplied PDF is a working research manuscript. Source, executable protocols,
-raw measurements, and separately written validation are included.
-The [official-format counterpart](paper/vldb.pdf) uses the same scientific
-sources and can be rebuilt with `python experiments/build_vldb.py --build`.
-The [manuscript packet](docs/submission_packet.md) records author metadata and checks for those versions.
 
 ## Reproduce the v0.2.0 follow-up
 

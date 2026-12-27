@@ -1,4 +1,4 @@
-"""Plot complete, independently audited v3 holdout report JSONs.
+"""Plot complete, script-verified v3 holdout report JSONs.
 
 This is a post-protocol descriptive figure, not a new experiment or decision.
 No confidence intervals, case trimming, or synthetic outcomes are generated.
@@ -44,7 +44,7 @@ def close(actual, expected):
 
 def validate_report(report, platform):
     require(report["schema_version"] == 1 and report["protocol_version"] == 3
-            and report["split"] == "holdout" and report["audit_status"] == "PASS", "Requires independently audited v3 holdout PASS")
+            and report["split"] == "holdout" and report["audit_status"] == "PASS", "Requires script-verified v3 holdout PASS")
     require(report["cases"] == 924 and report["series"] == 308, "Holdout must contain all 924 cases / 308 series")
     description = report["environment"]["platform"]
     require(isinstance(description, str) and (

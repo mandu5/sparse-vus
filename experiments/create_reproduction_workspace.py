@@ -95,8 +95,7 @@ def create_workspace(destination: Path):
                         ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '*.egg-info'))
     for name in ('pyproject.toml', 'README.md', 'LICENSE', 'THIRD_PARTY.md', 'CITATION.cff', '.gitignore'):
         shutil.copyfile(ROOT / name, destination / name)
-    (destination / 'paper').mkdir()
-    shutil.copyfile(ROOT / 'paper/main.tex', destination / 'paper/main.tex')
+    shutil.copytree(ROOT / 'paper/preprint', destination / 'paper/preprint')
     (destination / 'artifacts').mkdir()
     for name in ('mechanism_protocol.json', 'external_supplement_protocol.json'):
         shutil.copyfile(ROOT / 'artifacts' / name, destination / 'artifacts' / name)

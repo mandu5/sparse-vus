@@ -1,4 +1,4 @@
-"""Post-run independent audit of incremental PR model-racing measurements."""
+"""Post-run numerical audit of incremental PR model-racing measurements."""
 from __future__ import annotations
 
 import argparse

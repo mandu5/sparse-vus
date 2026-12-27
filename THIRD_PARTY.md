@@ -43,8 +43,3 @@ not a new general p-box theory: Utkin and Destercke (2009),
 [DOI 10.1016/j.ijar.2009.02.004](https://doi.org/10.1016/j.ijar.2009.02.004),
 and Troffaes and Destercke (2011), [arXiv:1103.1805](https://arxiv.org/abs/1103.1805).
 Our code is an independent implementation of the VUS-specific construction.
-
-The optional PVLDB manuscript uses the unmodified official template files.
-Their source revision, hashes, and upstream license/source distribution are
-recorded in [the manuscript packet](docs/submission_packet.md); the repository's
-MIT license does not replace their original terms.
