@@ -1,0 +1,994 @@
+{
+ "eva350|rf": {
+  "CATSv2": [
+   1,
+   1
+  ],
+  "Daphnet": [
+   0,
+   1
+  ],
+  "Exathlon": [
+   0,
+   30
+  ],
+  "IOPS": [
+   2,
+   15
+  ],
+  "LTDB": [
+   3,
+   8
+  ],
+  "MGAB": [
+   0,
+   8
+  ],
+  "MITDB": [
+   4,
+   7
+  ],
+  "MSL": [
+   0,
+   7
+  ],
+  "NAB": [
+   2,
+   23
+  ],
+  "NEK": [
+   0,
+   8
+  ],
+  "OPPORTUNITY": [
+   0,
+   27
+  ],
+  "Power": [
+   0,
+   1
+  ],
+  "SED": [
+   0,
+   2
+  ],
+  "SMAP": [
+   3,
+   17
+  ],
+  "SMD": [
+   2,
+   33
+  ],
+  "SVDB": [
+   4,
+   18
+  ],
+  "SWaT": [
+   1,
+   1
+  ],
+  "Stock": [
+   0,
+   8
+  ],
+  "TAO": [
+   0,
+   2
+  ],
+  "TODS": [
+   2,
+   13
+  ],
+  "UCR": [
+   3,
+   70
+  ],
+  "WSD": [
+   2,
+   20
+  ],
+  "YAHOO": [
+   1,
+   30
+  ]
+ },
+ "eva350|rf|only series where all 32 scored": {
+  "series": 268,
+  "coarse_first": "MSGeomAD",
+  "full_first": "MSGeomAD",
+  "full_top3": [
+   [
+    "MSGeomAD",
+    7.369
+   ],
+   [
+    "KNN_MeanRef",
+    7.621
+   ],
+   [
+    "PrismAD",
+    8.06
+   ]
+  ],
+  "coarse": [
+   7.573,
+   8.769,
+   7.808
+  ]
+ },
+ "eva350|rf|gap": {
+  "under": 0.6663392857142857,
+  "over": 0.0,
+  "abs_ge_01": 0.3011960193554277,
+  "abs_ge_10": 0.06984387838948233
+ },
+ "eva350|vus_tsb": {
+  "CATSv2": [
+   0,
+   1
+  ],
+  "Daphnet": [
+   0,
+   1
+  ],
+  "Exathlon": [
+   0,
+   30
+  ],
+  "IOPS": [
+   1,
+   15
+  ],
+  "LTDB": [
+   0,
+   8
+  ],
+  "MGAB": [
+   2,
+   8
+  ],
+  "MITDB": [
+   0,
+   7
+  ],
+  "MSL": [
+   0,
+   7
+  ],
+  "NAB": [
+   0,
+   23
+  ],
+  "NEK": [
+   0,
+   8
+  ],
+  "OPPORTUNITY": [
+   1,
+   27
+  ],
+  "Power": [
+   0,
+   1
+  ],
+  "SED": [
+   0,
+   2
+  ],
+  "SMAP": [
+   0,
+   17
+  ],
+  "SMD": [
+   3,
+   33
+  ],
+  "SVDB": [
+   0,
+   18
+  ],
+  "SWaT": [
+   0,
+   1
+  ],
+  "Stock": [
+   0,
+   8
+  ],
+  "TAO": [
+   0,
+   2
+  ],
+  "TODS": [
+   0,
+   13
+  ],
+  "UCR": [
+   9,
+   70
+  ],
+  "WSD": [
+   5,
+   20
+  ],
+  "YAHOO": [
+   1,
+   30
+  ]
+ },
+ "eva350|vus_tsb|only series where all 32 scored": {
+  "series": 268,
+  "coarse_first": "MSGeomAD",
+  "full_first": "MSGeomAD",
+  "full_top3": [
+   [
+    "MSGeomAD",
+    6.429
+   ],
+   [
+    "PrismAD",
+    7.562
+   ],
+   [
+    "KNN_MeanRef",
+    8.957
+   ]
+  ],
+  "coarse": [
+   6.155,
+   7.543,
+   8.946
+  ]
+ },
+ "eva350|vus_tsb|gap": {
+  "under": 0.5697321428571429,
+  "over": 0.3389285714285714,
+  "abs_ge_01": 0.2339085182141879,
+  "abs_ge_10": 0.05003195471560303
+ },
+ "eva350|vus_256": {
+  "CATSv2": [
+   0,
+   1
+  ],
+  "Daphnet": [
+   0,
+   1
+  ],
+  "Exathlon": [
+   0,
+   30
+  ],
+  "IOPS": [
+   1,
+   15
+  ],
+  "LTDB": [
+   0,
+   8
+  ],
+  "MGAB": [
+   1,
+   8
+  ],
+  "MITDB": [
+   0,
+   7
+  ],
+  "MSL": [
+   0,
+   7
+  ],
+  "NAB": [
+   0,
+   23
+  ],
+  "NEK": [
+   0,
+   8
+  ],
+  "OPPORTUNITY": [
+   0,
+   27
+  ],
+  "Power": [
+   0,
+   1
+  ],
+  "SED": [
+   0,
+   2
+  ],
+  "SMAP": [
+   0,
+   17
+  ],
+  "SMD": [
+   2,
+   33
+  ],
+  "SVDB": [
+   0,
+   18
+  ],
+  "SWaT": [
+   0,
+   1
+  ],
+  "Stock": [
+   0,
+   8
+  ],
+  "TAO": [
+   0,
+   2
+  ],
+  "TODS": [
+   0,
+   13
+  ],
+  "UCR": [
+   8,
+   70
+  ],
+  "WSD": [
+   6,
+   20
+  ],
+  "YAHOO": [
+   1,
+   30
+  ]
+ },
+ "eva350|vus_256|only series where all 32 scored": {
+  "series": 268,
+  "coarse_first": "MSGeomAD",
+  "full_first": "MSGeomAD",
+  "full_top3": [
+   [
+    "MSGeomAD",
+    6.582
+   ],
+   [
+    "PrismAD",
+    7.375
+   ],
+   [
+    "KNN_MeanRef",
+    8.856
+   ]
+  ],
+  "coarse": [
+   6.326,
+   7.317,
+   8.836
+  ]
+ },
+ "eva350|vus_256|gap": {
+  "under": 0.5840178571428571,
+  "over": 0.3283035714285714,
+  "abs_ge_01": 0.22231352140965946,
+  "abs_ge_10": 0.047201679905048845
+ },
+ "eva350|vus_40": {
+  "CATSv2": [
+   0,
+   1
+  ],
+  "Daphnet": [
+   0,
+   1
+  ],
+  "Exathlon": [
+   0,
+   30
+  ],
+  "IOPS": [
+   2,
+   15
+  ],
+  "LTDB": [
+   0,
+   8
+  ],
+  "MGAB": [
+   2,
+   8
+  ],
+  "MITDB": [
+   0,
+   7
+  ],
+  "MSL": [
+   0,
+   7
+  ],
+  "NAB": [
+   0,
+   23
+  ],
+  "NEK": [
+   0,
+   8
+  ],
+  "OPPORTUNITY": [
+   1,
+   27
+  ],
+  "Power": [
+   0,
+   1
+  ],
+  "SED": [
+   0,
+   2
+  ],
+  "SMAP": [
+   0,
+   17
+  ],
+  "SMD": [
+   5,
+   33
+  ],
+  "SVDB": [
+   0,
+   18
+  ],
+  "SWaT": [
+   0,
+   1
+  ],
+  "Stock": [
+   0,
+   8
+  ],
+  "TAO": [
+   0,
+   2
+  ],
+  "TODS": [
+   0,
+   13
+  ],
+  "UCR": [
+   10,
+   70
+  ],
+  "WSD": [
+   5,
+   20
+  ],
+  "YAHOO": [
+   1,
+   30
+  ]
+ },
+ "eva350|vus_40|only series where all 32 scored": {
+  "series": 268,
+  "coarse_first": "MSGeomAD",
+  "full_first": "MSGeomAD",
+  "full_top3": [
+   [
+    "MSGeomAD",
+    6.507
+   ],
+   [
+    "PrismAD",
+    7.386
+   ],
+   [
+    "KNN_MeanRef",
+    8.976
+   ]
+  ],
+  "coarse": [
+   6.312,
+   7.323,
+   8.981
+  ]
+ },
+ "eva350|vus_40|gap": {
+  "under": 0.5646428571428571,
+  "over": 0.34366071428571426,
+  "abs_ge_01": 0.23436501415137406,
+  "abs_ge_10": 0.050305852277914724
+ },
+ "all870|rf": {
+  "CATSv2": [
+   1,
+   1
+  ],
+  "Daphnet": [
+   0,
+   1
+  ],
+  "Exathlon": [
+   0,
+   32
+  ],
+  "IOPS": [
+   2,
+   17
+  ],
+  "LTDB": [
+   4,
+   9
+  ],
+  "MGAB": [
+   0,
+   9
+  ],
+  "MITDB": [
+   4,
+   8
+  ],
+  "MSL": [
+   0,
+   9
+  ],
+  "NAB": [
+   2,
+   28
+  ],
+  "NEK": [
+   0,
+   9
+  ],
+  "OPPORTUNITY": [
+   0,
+   29
+  ],
+  "Power": [
+   0,
+   1
+  ],
+  "SED": [
+   0,
+   3
+  ],
+  "SMAP": [
+   3,
+   19
+  ],
+  "SMD": [
+   2,
+   38
+  ],
+  "SVDB": [
+   5,
+   20
+  ],
+  "SWaT": [
+   1,
+   1
+  ],
+  "Stock": [
+   0,
+   20
+  ],
+  "TAO": [
+   0,
+   3
+  ],
+  "TODS": [
+   2,
+   15
+  ],
+  "UCR": [
+   15,
+   228
+  ],
+  "WSD": [
+   10,
+   111
+  ],
+  "YAHOO": [
+   8,
+   259
+  ]
+ },
+ "all870|rf|only series where all 32 scored": {
+  "series": 729,
+  "coarse_first": "MSGeomAD",
+  "full_first": "MSGeomAD",
+  "full_top3": [
+   [
+    "MSGeomAD",
+    6.823
+   ],
+   [
+    "KNN_MeanRef",
+    6.848
+   ],
+   [
+    "PrismAD",
+    8.772
+   ]
+  ],
+  "coarse": [
+   7.043,
+   7.525,
+   8.88
+  ]
+ },
+ "all870|rf|gap": {
+  "under": 0.6223778735632184,
+  "over": 0.0,
+  "abs_ge_01": 0.31357231510549755,
+  "abs_ge_10": 0.08388698255092356
+ },
+ "all870|vus_tsb": {
+  "CATSv2": [
+   0,
+   1
+  ],
+  "Daphnet": [
+   0,
+   1
+  ],
+  "Exathlon": [
+   0,
+   32
+  ],
+  "IOPS": [
+   2,
+   17
+  ],
+  "LTDB": [
+   0,
+   9
+  ],
+  "MGAB": [
+   2,
+   9
+  ],
+  "MITDB": [
+   1,
+   8
+  ],
+  "MSL": [
+   0,
+   9
+  ],
+  "NAB": [
+   0,
+   28
+  ],
+  "NEK": [
+   0,
+   9
+  ],
+  "OPPORTUNITY": [
+   1,
+   29
+  ],
+  "Power": [
+   0,
+   1
+  ],
+  "SED": [
+   0,
+   3
+  ],
+  "SMAP": [
+   0,
+   19
+  ],
+  "SMD": [
+   3,
+   38
+  ],
+  "SVDB": [
+   0,
+   20
+  ],
+  "SWaT": [
+   0,
+   1
+  ],
+  "Stock": [
+   0,
+   20
+  ],
+  "TAO": [
+   0,
+   3
+  ],
+  "TODS": [
+   0,
+   15
+  ],
+  "UCR": [
+   35,
+   228
+  ],
+  "WSD": [
+   41,
+   111
+  ],
+  "YAHOO": [
+   18,
+   259
+  ]
+ },
+ "all870|vus_tsb|only series where all 32 scored": {
+  "series": 729,
+  "coarse_first": "MSGeomAD",
+  "full_first": "MSGeomAD",
+  "full_top3": [
+   [
+    "MSGeomAD",
+    5.74
+   ],
+   [
+    "KNN_MeanRef",
+    7.01
+   ],
+   [
+    "PrismAD",
+    8.071
+   ]
+  ],
+  "coarse": [
+   5.04,
+   6.816,
+   7.634
+  ]
+ },
+ "all870|vus_tsb|gap": {
+  "under": 0.5363864942528735,
+  "over": 0.3714080459770115,
+  "abs_ge_01": 0.2889683872380813,
+  "abs_ge_10": 0.08217127838212747
+ },
+ "all870|vus_256": {
+  "CATSv2": [
+   0,
+   1
+  ],
+  "Daphnet": [
+   0,
+   1
+  ],
+  "Exathlon": [
+   0,
+   32
+  ],
+  "IOPS": [
+   2,
+   17
+  ],
+  "LTDB": [
+   0,
+   9
+  ],
+  "MGAB": [
+   1,
+   9
+  ],
+  "MITDB": [
+   1,
+   8
+  ],
+  "MSL": [
+   0,
+   9
+  ],
+  "NAB": [
+   0,
+   28
+  ],
+  "NEK": [
+   0,
+   9
+  ],
+  "OPPORTUNITY": [
+   0,
+   29
+  ],
+  "Power": [
+   0,
+   1
+  ],
+  "SED": [
+   0,
+   3
+  ],
+  "SMAP": [
+   0,
+   19
+  ],
+  "SMD": [
+   2,
+   38
+  ],
+  "SVDB": [
+   0,
+   20
+  ],
+  "SWaT": [
+   0,
+   1
+  ],
+  "Stock": [
+   0,
+   20
+  ],
+  "TAO": [
+   0,
+   3
+  ],
+  "TODS": [
+   0,
+   15
+  ],
+  "UCR": [
+   33,
+   228
+  ],
+  "WSD": [
+   25,
+   111
+  ],
+  "YAHOO": [
+   4,
+   259
+  ]
+ },
+ "all870|vus_256|only series where all 32 scored": {
+  "series": 729,
+  "coarse_first": "MSGeomAD",
+  "full_first": "MSGeomAD",
+  "full_top3": [
+   [
+    "MSGeomAD",
+    5.855
+   ],
+   [
+    "KNN_MeanRef",
+    6.906
+   ],
+   [
+    "PrismAD",
+    8.126
+   ]
+  ],
+  "coarse": [
+   5.085,
+   6.621,
+   7.556
+  ]
+ },
+ "all870|vus_256|gap": {
+  "under": 0.5514727011494253,
+  "over": 0.3600215517241379,
+  "abs_ge_01": 0.2684529459005622,
+  "abs_ge_10": 0.07439585310651968
+ },
+ "all870|vus_40": {
+  "CATSv2": [
+   0,
+   1
+  ],
+  "Daphnet": [
+   0,
+   1
+  ],
+  "Exathlon": [
+   0,
+   32
+  ],
+  "IOPS": [
+   3,
+   17
+  ],
+  "LTDB": [
+   0,
+   9
+  ],
+  "MGAB": [
+   2,
+   9
+  ],
+  "MITDB": [
+   1,
+   8
+  ],
+  "MSL": [
+   0,
+   9
+  ],
+  "NAB": [
+   0,
+   28
+  ],
+  "NEK": [
+   0,
+   9
+  ],
+  "OPPORTUNITY": [
+   1,
+   29
+  ],
+  "Power": [
+   0,
+   1
+  ],
+  "SED": [
+   0,
+   3
+  ],
+  "SMAP": [
+   0,
+   19
+  ],
+  "SMD": [
+   6,
+   38
+  ],
+  "SVDB": [
+   0,
+   20
+  ],
+  "SWaT": [
+   0,
+   1
+  ],
+  "Stock": [
+   0,
+   20
+  ],
+  "TAO": [
+   0,
+   3
+  ],
+  "TODS": [
+   0,
+   15
+  ],
+  "UCR": [
+   37,
+   228
+  ],
+  "WSD": [
+   33,
+   111
+  ],
+  "YAHOO": [
+   23,
+   259
+  ]
+ },
+ "all870|vus_40|only series where all 32 scored": {
+  "series": 729,
+  "coarse_first": "MSGeomAD",
+  "full_first": "MSGeomAD",
+  "full_top3": [
+   [
+    "MSGeomAD",
+    5.822
+   ],
+   [
+    "KNN_MeanRef",
+    6.953
+   ],
+   [
+    "PrismAD",
+    7.894
+   ]
+  ],
+  "coarse": [
+   5.15,
+   6.855,
+   7.571
+  ]
+ },
+ "all870|vus_40|gap": {
+  "under": 0.5341235632183908,
+  "over": 0.3735991379310345,
+  "abs_ge_01": 0.2896254654303862,
+  "abs_ge_10": 0.08509162590348252
+ }
+}

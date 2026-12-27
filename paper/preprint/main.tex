@@ -1,0 +1,437 @@
+% Author preprint. Not peer reviewed.
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+\documentclass[sigconf,nonacm]{acmart}
+\input{scale_numbers}
+
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\TP}{\mathrm{TP}}
+\newcommand{\TPR}{\mathrm{TPR}}
+\newcommand{\FPR}{\mathrm{FPR}}
+\newcommand{\SEStream}{\textsc{SE-Stream}}
+\newcommand{\SESingle}{\textsc{SE-Single}}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1.tex }\makeatother
+\emergencystretch=2em
+
+\begin{document}
+
+\title{Exact All-Threshold VUS and Range F1 for Time-Series Anomaly Detection: Algorithms, and When the Threshold Grid Matters}
+
+\author{Youngmin Ko}
+\affiliation{\institution{Independent Researcher}\country{Republic of Korea}}
+
+\begin{abstract}
+Benchmarks for time-series anomaly detection repeatedly score stored detector outputs with range-aware metrics such as Volume Under the Surface (VUS) and range F1, and then pick a winning detector. Exact evaluation needs every score threshold, so benchmarks often evaluate a small threshold grid instead.
+We show that exact evaluation does not require repeated full threshold scans, for two existing operators whose definitions we do not change.
+For VUS, threshold events with no anomaly-support position contribute a closed-form ROC rectangle and zero PR area; with complete global tie counts and a ROC predecessor term, the exact scalar integrals follow from support events only.
+For flat reciprocal-cardinality range precision and recall, each activated point updates overlap and fragmentation statistics in constant time.
+We credit support restriction, cumulative sums, radix ordering and one-dimensional component trees as prior techniques; the contribution is the operator-specific exact state and its measured consequences.
+We evaluated 584 score profiles on 73 public series on two CPU architectures. On the Apple host, the complete VUS evaluator is 25--31 times faster than the unchanged exact public library on complete model-selection calls, but only 1.17--1.36 times faster than a matched compiled conventional control, which bounds how much of the gap is algorithmic.
+On that host exhaustive range F1 is 21--128 times faster than a fused compiled scan.
+We then ask how often a threshold grid matters at benchmark scale, under a protocol frozen before any metric was computed: \ScalePairsB{} new series--detector pairs (870 TSB-AD-U series, 32 detectors) and \ScalePairsA{} pairs of public MSAD scores.
+On the 350-series evaluation list, choosing a detector with the default 100-threshold range-F1 grid loses at least 0.01 on \SEvaRfPct\% of series, below the 10\% we had set in advance for a frequent effect, and the best mean rank stays with the same detector among the 13 with complete scores.
+A 250-threshold VUS-PR loses that much on \SAllVuPct\% of all TSB-AD-U and \SMsVuPct\% of MSAD series, and in an exploratory split nearly all of these losses (\WhenBLow{} of \WhenBTot{} and \WhenALow{} of \WhenATot{}) come from series with so few anomalous points that the grid is expected to place fewer than 2.5 thresholds on them.
+On the same inputs our all-threshold evaluator is faster than FastVUS, a recent matrix formulation with a different buffer rule, by a median factor of 1.7--2.9 against 250 thresholds and 2.1--4.8 against its default, depending on series length; these are ratios between a Numba and a NumPy implementation, and both take milliseconds.
+An end-to-end nine-metric benchmark consumer speeds up only 1.031 times, which we report as a limit.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept><concept_id>10002951.10003227.10003351</concept_id>
+<concept_desc>Information systems~Data mining</concept_desc>
+<concept_significance>500</concept_significance></concept>
+<concept><concept_id>10010147.10010257</concept_id>
+<concept_desc>Computing methodologies~Machine learning</concept_desc>
+<concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Information systems~Data mining}
+\ccsdesc[300]{Computing methodologies~Machine learning}
+\keywords{time-series anomaly detection, evaluation metrics, VUS, range F1, exact algorithms, model selection}
+
+\maketitle
+
+\section{Introduction}
+Evaluation is a repeated analysis step in time-series anomaly detection (TSAD) benchmarks. Stored score vectors from many detectors and configurations are joined with the same labels, scored, and compared to choose a winner~\cite{tsbad,qiu2025tabunifiedbenchmarkingtime,liu2025autoad}. Point-wise metrics are known to mislead on anomaly \emph{ranges}, so benchmarks increasingly use range-aware metrics: Volume Under the Surface (VUS) averages range-aware ROC or precision--recall (PR) areas over score thresholds and tolerance widths~\cite{paparrizos2022,boniol2025}, and range precision/recall~\cite{tatbul2018} underlies range F1. An exact value requires all distinct score thresholds, and computing it has been costly enough that at least one benchmark excluded VUS for that reason~\cite{esa2024}. Practitioners therefore often evaluate a fixed grid of thresholds, for example 250 for a public VUS implementation or 100 for range F1 in TSB-AD, which returns a different scalar.
+
+\paragraph{Questions.} We ask two questions. (Q1) Does exact evaluation really need repeated full scans over thresholds, for operators whose definitions are fixed by prior work? (Q2) When it is cheap, does exactness change what a benchmark user concludes?
+
+\paragraph{Approach.} Substantial acceleration already exists. The official optimized VUS restricts work to the support of the maximum-width anomaly region~\cite{boniol2025}, and public fast implementations add cumulative sums~\cite{klein2026,benchopt2026}. We ask which threshold \emph{states} must be kept at all. For the dynamic VUS operator, a score group with no position in the maximum support changes neither weighted positive mass nor existence reward: its PR area is zero and its ROC area is a horizontal rectangle that can be integrated in closed form (Section~\ref{sec:vus}). Dropping those events is exact only if complete global tie counts and a ROC predecessor correction are kept; connecting retained ROC points alone is wrong (Example in Section~\ref{sec:vus}). For flat reciprocal-cardinality range F1, off-label events cannot be dropped, but an activated point changes a bounded set of statistics, so a sorted sweep updates them in constant time (Section~\ref{sec:range}).
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{Exact event representations} for two existing TSAD operators with proofs and complexity: $O(n+(L{+}1)Q)$ for exhaustive VUS under a stated fixed-word model ($n$ series length, $L$ maximum width, $Q$ support size), and $O(n\log n+n)$ for exhaustive observed-threshold range F1. We state plainly which components are prior art (Section~\ref{sec:prior}).
+\item \textbf{A decision-oriented evaluation} on 73 public series and 584 score profiles from eight detector procedures, on two CPU architectures, with matched controls: the public exact library, an author-built compiled dense control, a one-expression patch of the public library, and a compiled direct-ramp control. The controls show that the whole-evaluator gain over public libraries is mostly implementation and sparsity, while the algorithmic increment over a strong compiled baseline is smaller (Section~\ref{sec:results}).
+\item \textbf{What exactness changes.} Holding scores and labels fixed, threshold approximation changes the winning-model set in 14/73 (VUS, 250 thresholds) and 24/73 (range F1, 100 thresholds) series, with regrets up to 0.058 and 0.439. We also report a public nine-metric consumer where the measured whole-workflow speedup is only 1.031 times.
+\item \textbf{A frozen test at benchmark scale.} On \ScalePairsB{} pairs from TSB-AD-U and \ScalePairsA{} from MSAD, we measure how often the default grids change the selected detector and what the change costs, and we time FastVUS and our evaluator on the same inputs (Section~\ref{sec:scale}).
+\end{enumerate}
+We do not propose a new metric, detector, selector or database execution engine, and our measurements are CPU-only.
+
+\section{Targets}\label{sec:targets}
+Let $y\in\{0,1\}^n$ be binary labels containing both classes and $s\in\mathbb{R}^n$ finite scores, larger meaning more anomalous. Let $P_0=\sum_i y_i$.
+
+\paragraph{VUS.} We target the pair of scalar outputs (VUS-ROC, VUS-PR) of the official \texttt{RangeAUC\_volume\_opt} with exhaustive thresholds at a pinned revision~\cite{vusreference}; other routines called VUS can use different semantics. For integer width $w\in\{0,\dots,L\}$ the continuous label $a^{(w)}_i$ is one on original anomaly intervals, and each interval adds $\sqrt{1-d/w}$ at integer distance $1\le d\le\lfloor w/2\rfloor$ outside its endpoints; contributions are summed and clipped at one. For a threshold $t$ let $p_i(t)=\ind\{s_i\ge t\}$, $C(t)=\sum_i p_i$, $T(t)=\sum_i a^{(w)}_ip_i$, $B(t)=\sum_i(1-y_i)a^{(w)}_ip_i$, $P(t)=P_0+B(t)/2$ and $N(t)=n-P(t)>0$. With $K_w$ expanded intervals (merge overlaps only, keeping adjacent intervals separate) of which $H(t)$ contain a predicted positive,
+\begin{align*}
+ R(t)&=\min\{T/P,1\}\,H/K_w, & F(t)&=(C-T)/N, & \pi(t)&=T/C .
+\end{align*}
+ROC integrates trapezoids from the origin over all distinct descending thresholds to the terminal $(1,1)$; PR is the right-step sum $\sum_j(R_j-R_{j-1})\pi_j$. Each VUS scalar is the mean over all $L{+}1$ widths.
+
+\paragraph{Range F1.} Let $T_1,\dots,T_K$ be the true intervals and $C_1,\dots,C_J$ the maximal predicted intervals at threshold $t$ (prediction $s_i>t$). With $m_j=|T_j\cap P|$ the number of predicted positives in $T_j$, $r_j$ the number of predicted intervals intersecting $T_j$, $u(C)=|C\cap Y|$ and $h(C)$ the number of true intervals intersecting $C$, flat positional bias and reciprocal cardinality~\cite{tatbul2018} give
+\begin{align*}
+ R_\alpha&=\tfrac1K\sum_j\big[\alpha\ind\{m_j>0\}+(1-\alpha)\tfrac{m_j}{|T_j|r_j}\big],\\
+ P_r&=\tfrac1J\sum_\ell\tfrac{u(C_\ell)}{|C_\ell|h(C_\ell)},\qquad F_1=\tfrac{2P_rR_\alpha}{P_r+R_\alpha},
+\end{align*}
+with zero-overlap terms and empty collections contributing zero; our primary target has $\alpha=.2$. TimeSeAD already maximizes range F1 over every observed threshold with repeated reconstruction~\cite{wagner2023timesead,timeseadclassic}; the metric and that search are prior art.
+
+\section{Exact support events for VUS}\label{sec:vus}
+Let $S_L$ be the union of positions in maximum-width expanded intervals and $Q=|S_L|$. Every nonzero weight and every position that can change existence reward lies in $S_L$, for every width $w\le L$.
+
+\begin{lemma}[Inactive threshold runs]\label{lem:inactive}
+Between consecutive distinct support scores, $T,B,P,N,H,R$ are constant. The omitted thresholds contribute a horizontal ROC rectangle and zero PR area.
+\end{lemma}
+\emph{Proof.} A newly admitted position outside $S_L$ has zero weight at every $w\le L$ and lies in no expanded interval, so only $C$ changes. Then $F=(C-T)/N$ moves horizontally at fixed $R$, the increments $\Delta C/N$ telescope, and PR gains no recall. $\square$ If the previous retained state is $(T_o,N_o,R_o,c_o)$ and an active event $j$ has global counts $c^>_j=|\{s_i>v_j\}|$ and $c^\ge_j=|\{s_i\ge v_j\}|$, it contributes
+\begin{align*}
+ \Delta\mathrm{ROC}_j&=\tfrac{(c_j^>-c_o)R_o}{N_o}+(F_j-f^-_j)\tfrac{R_j+R_o}{2},\quad f^-_j=\tfrac{c^>_j-T_o}{N_o},\\
+ \Delta\mathrm{PR}_j&=(R_j-R_o)\,T_j/c^\ge_j .
+\end{align*}
+The first ROC term is the omitted rectangle (the ROC predecessor correction); $c_j^>,c_j^\ge$ count \emph{all} positions, including those outside $S_L$, so complete numerical ties enter as one transition.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.92\textwidth]{figures/event-elimination.png}
+\caption{A width-two example. Only the teal support positions can change the positive state (A). Negative-only thresholds move the ROC curve horizontally (B); the rectangle must be integrated before the next support event, otherwise joining support endpoints gives a different area.}
+\label{fig:events}
+\end{figure*}
+
+\paragraph{Example.} For $y=(1,0,1,0)$, $s=(3,2,1,0)$ and $L=0$ the exact ROC area is $0.625$ and PR area $0.75$. Connecting support endpoints alone gives $0.8125$, so the correction is necessary even without buffers.
+
+\begin{lemma}[Two-distance geometry]\label{lem:two}
+The weight of a position outside original intervals depends only on its distances $d_1\le d_2$ to the two nearest distinct original intervals (take $d_2=\infty$ if only one exists): zero if $d_1>\lfloor w/2\rfloor$, one if $d_2\le\lfloor w/2\rfloor$, and $\sqrt{1-d_1/w}$ otherwise.
+\end{lemma}
+\emph{Proof.} Every active ramp has weight at least $1/\sqrt2$, so two active contributions sum to more than one and clip. If exactly one interval contributes, its distance fixes the weight; distances to ordered intervals grow monotonically on each side, so the two neighbors on each side contain the two nearest intervals. $\square$ No repeated construction of ramps is needed.
+
+\begin{theorem}[Support-event evaluation]\label{thm:vus}
+In a unit-cost model with comparisons and metric arithmetic (including square roots), both exhaustive scalar integrals take $O(n\log(Q{+}1)+(L{+}1)Q)$ time and $O(n+Q)$ auxiliary words. For finite binary64 scores under a word-RAM model in which indices and counts fit in words, eight stable byte-counting radix passes replace the sorting and the bound is $O(n+(L{+}1)Q)$.
+\end{theorem}
+\emph{Proof sketch.} Extract original intervals and support in $O(n)$. Sort the $Q$ support scores and binary-search all $n$ scores among the groups to get complete global counts without sorting off-support scores ($O(n\log(Q{+}1))$). At each width, support weights, component membership, grouped masses and first component hits cost $O(Q+K)$ with $K\le Q$; one scan of at most $Q$ event groups integrates rectangles, tied transitions and the terminal ROC tail, which by Lemma~\ref{lem:inactive} equals the exhaustive target in exact arithmetic. For binary64, an order-preserving key (complement negatives, flip the sign bit of nonnegatives) and eight stable byte-counting passes order the keys in $O(n)$, and a temporal scan with a monotone interval pointer yields distances and owners in $O(Q+K)$. Full details are in Appendix~\ref{app:proofs}. The radix bound is a fixed-width bound, not linear sorting of arbitrary reals, and numerical ties are defined by binary64 conversion. The result is a support-sensitive bound: its benefit shrinks as $Q\to n$.
+
+\paragraph{Shared-label evaluation.} For $M$ score vectors that share labels, \SEStream{} prepares label-only geometry once and interchanges the width and model loops, giving $O(Mn+(L{+}1)MQ)$ time (Appendix~\ref{app:proofs}). This is ordinary work sharing and does not improve the per-model asymptotic bound; we measure it separately. \SESingle{} denotes the single-model evaluator without sharing, an earlier public release of this evaluator~\cite{sparsevus03}.
+
+\begin{figure}[t]
+\begin{minipage}{\linewidth}\small
+\textbf{Input:} labels $y$, finite score matrix $S\in\mathbb R^{M\times n}$, maximum width $L$.\\[2pt]
+1. Validate; enumerate original intervals and maximum support $S_L$; prepare two nearest-interval distances.\\
+2. For each model, rank complete global ties; keep each support position's event id and each event's global counts $c^>,c^\ge$.\\
+3. For $w=0,\dots,L$: form support weights and merged-component ids once; for each model accumulate grouped positive/buffer masses and first component hits, scan its events with $\Delta\mathrm{ROC}_j,\Delta\mathrm{PR}_j$ and add the width integral.\\
+4. Divide each accumulated integral by $L{+}1$; return values in model order.
+\end{minipage}
+\caption{\SEStream{}: width-major shared evaluation. Model-specific global counts are never replaced by support-only counts; only one width's geometry is stored.}
+\label{fig:alg}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Inspected per-width work of prior and proposed VUS evaluators (not runtime predictions; $H$ is the requested threshold count, external array costs omit ramp and sorting work).}
+\label{tab:scope}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.30\columnwidth}p{.62\columnwidth}}
+\toprule
+Construction & Per-width threshold work and qualification\\
+\midrule
+Official optimized~\cite{boniol2025} & Threshold loop within each width with $Q$-support sums; static-support reuse is prior art.\\
+fast-VUS~\cite{klein2026} & Support cumsum plus full-series coverage and threshold arrays, $\Omega(Q+n+H)$ per width; PR only; use $H=n$, not the sampled default.\\
+Benchopt~\cite{benchopt2026} & Full-series cumsum and threshold arrays, $\Omega(n+H)$ per width; returns ROC and PR.\\
+FastVUS~\cite{fastvus2026} & All buffers in one matrix product over retained thresholds and masked positions, $O((L+1)T_{\mathrm{m}}H_{\mathrm{r}})$ for this product with $T_{\mathrm m}$ masked positions and $H_{\mathrm r}$ retained thresholds; drops inactive thresholds and corrects ROC for ties; different overlap and buffer rules, so a different scalar.\\
+FF-VUS~\cite{ffvus2026} & Earlier public version of the previous row; linear ramps.\\
+\SEStream{} (ours) & $O(n+(L{+}1)Q)$ with fixed-key preparation; inactive thresholds removed with global counts and exact ROC rectangles.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why not a threshold grid?} Exactness is not a cosmetic property. For the uniform-rank grid of the pinned reference with distinct scores, take $L=0$ and a single anomaly placed at score rank two, and append lower-scored negatives. Exact PR stays $1/2$, while a $T$-threshold grid first detects the anomaly at rank $1+\lfloor(n-1)/(T-1)\rfloor$ and its PR tends to zero; a general version gives absolute error approaching one for any fixed width range (Appendix~\ref{app:grid}). A deterministic check with 250 thresholds returns sampled PR $0.0244$ at $n=10{,}000$ and $0.0025$ at $n=100{,}000$, against exact $0.5$. The construction is adversarial and specific to the uniform-rank rule, not a prediction for typical series; Section~\ref{sec:results} measures typical effects.
+
+\section{Local statistics for range F1}\label{sec:range}
+Range precision cannot ignore off-label events: with $y=(1,0,1)$, changing the prediction from $(1,0,1)$ to $(1,1,1)$ keeps recall at one but lowers precision from one to $1/3$. Range recall is also not monotone under insertion, because an extra fragment can raise the cardinality penalty. We therefore avoid support-only activation and monotone-recall shortcuts.
+
+\begin{proposition}[Local updates]\label{prop:local}
+After fixed-label preprocessing, activating one predicted-positive position changes at most one true interval's recall statistics and at most three predicted-component terms of the precision sum. These changes can be maintained in $O(1)$ time per activation using prefix counts and two endpoint arrays (left boundary at each right endpoint and the reverse), without disjoint-set search.
+\end{proposition}
+Sorting scores descending and activating points strictly above each query gives all observed-threshold states in $O(n\log n+n)$ time and $O(n)$ space; for $H$ ordered queries, binary-searching each score among the queries and counting-bucketing it gives $O(n\log(H{+}1)+n+H)$. \emph{Proof sketch.} If the activated position lies in $T_j$, increment $m_j$ and change $r_j$ by $1-\ind\{i{-}1\text{ active in }T_j\}-\ind\{i{+}1\text{ active in }T_j\}$, replacing only that interval's overlap term and adding its existence reward on first hit; a position outside every true interval cannot connect two fragments of one contiguous $T_j$, so recall is unchanged. For precision, subtract each adjacent component's term and add the merged one, recovering $u(C)$ and $h(C)$ from prefix counts. An active neighbor of an inactive point is a current component endpoint, so the two endpoint arrays identify neighbors without union-find. Details are in Appendix~\ref{app:range}.
+
+\section{Prior techniques and what is new}\label{sec:prior}
+We credit the following as established. Support-region restriction and reuse of static work are in the official optimized VUS~\cite{boniol2025}; support-score cumulative sums are in a public fast implementation~\cite{klein2026}, and dense cumulative sums with segment maxima in another~\cite{benchopt2026}. Sorted ROC sweeps with complete ties and trapezoids are standard~\cite{fawcett2006}, and common PR implementations already truncate PR at full recall~\cite{sklearn102}, so a zero-area PR suffix is not a new principle. Radix ordering with floating-point key transforms~\cite{herf2001radix,demaine2011radix}, union-find~\cite{tarjan1984} and reversible list updates~\cite{knuth2000} are used as tools. For range F1, exhaustive observed-threshold search already exists~\cite{wagner2023timesead}, and connected level sets, component trees and linear-time one-dimensional construction with attribute maintenance are classical~\cite{najman2006,menotti2007}.
+
+\paragraph{FastVUS.} The closest line of work is FastVUS and AutoVUS, whose authors include authors of the original measure~\cite{fastvus2026}. An earlier FF-VUS version of their repository was already public on 1 December 2025, before our v0.1.0 release on 19 October 2026; the paper appeared on 23 November 2026. We do not claim priority over it. Their code drops thresholds that add no positive mass. For ROC it also counts tied false positives and restores the horizontal area before each retained threshold, as in Lemma~\ref{lem:inactive} for its own buffer rule. Three things differ. (i) \emph{Target}: FastVUS adds a buffer of length $0,\dots,L$ on each side of every anomaly and takes the larger value where buffers overlap, whereas the original routine uses total widths $0,\dots,L$ and adds overlapping ramps; the values therefore differ by definition and neither is an error of the other. (ii) \emph{Cost}: FastVUS builds buffer-by-position and threshold-by-position matrices, so its paper uses 250 thresholds and its code supports both PR and ROC and caps thresholds at 2{,}000 by default; our sweep stores $O(n+Q)$ words and keeps every threshold. (iii) \emph{Scope}: FastVUS adds a GPU version and an adaptive, chance-adjusted measure, which we do not have; we cover exhaustive range F1, which it does not. Section~\ref{sec:scale} compares both on the same inputs.
+
+What survives is narrower. For VUS, it is the \emph{combination}: elimination of inactive events with the complete-tie and ROC-predecessor identities that make the elimination exact for the pinned dynamic operator, plus two-distance geometry. For range F1, it is the label-conditioned overlap and fragmentation update per activated point. Neither is a new sorting algorithm or component tree, and each public system is compared only where it returns the same output; FF-VUS uses a different ramp contract and a GPU path we did not measure~\cite{ffvus2026,sylligardos2025}.
+
+\section{Experimental design}\label{sec:design}
+\paragraph{Data and scores.} We use every eligible NAB, SMAP and SMD series of the public TSB-AD-U archive~\cite{tsbad} after excluding six development files, synthetic files and exact duplicates: 73 series (20 NAB, 17 SMAP, 36 SMD; lengths 1,000--28,696). Eight fixed CPU procedures (Isolation Forest, LOF, nearest neighbor, one-class SVM, PCA, KMeans, HBOS, shrinkage Mahalanobis) on trailing length-16 windows give 584 stored float64 score profiles, never rounded. This is an offline workload for the \emph{evaluator}, not a validated detector-accuracy protocol.
+
+\paragraph{Reuse and dependence.} Sixty-two series were measured by name in earlier studies of this evaluator, and the 36 SMD series carry only nine distinct label sequences (18 share one with an excluded development file). We therefore report equal-weight-per-label-block and development-disjoint sensitivity analyses, and all intervals describe this fixed workload, not future domains.
+
+\paragraph{Methods.} VUS: \SEStream{}, \SESingle{}, an author-built matched compiled dense control (same radix ordering, nearest-interval geometry and arithmetic, no support elimination), unchanged public fast-VUS~\cite{klein2026} at $\texttt{thre}=n$ and at 250 and 1,000 thresholds, and unchanged Benchopt~\cite{benchopt2026}, which returns ROC and PR, against a matched two-output radix control. Range F1: fused compiled raster scan, vectorized prefix recomputation, score-sorted sweep, and query bucketing, at 100 evenly spaced strict thresholds and at all observed thresholds.
+
+\paragraph{Development study and a retained negative result.} Before generating the evaluation scores, a six-series development study (216 calls) compared three directions: direct complete-score evaluation, shared-label evaluation, and integer certification followed by exact fallback. Sharing improved on independent calls by a geometric factor of 1.193; the certificate route took 33.93 times as long as \SESingle{} and certified no selection early. We selected sharing before the evaluation scores existed and report the certificate route as a negative result.
+
+\paragraph{Measurement.} One thread. Each case evaluates all eight score vectors in one complete call including validation, preparation, sorting, allocation and winner selection, over balanced method orders with a tiny warm-up. Collection workflows additionally time reading stored scores through writing the decision. We report geometric-mean ratios of per-series median times with 10,000-sample paired-series bootstrap intervals adjusted over three collections. Exact calls must agree within $10^{-11}$; winner sets include every model within $10^{-10}$ of the maximum, and regret is the best exact value minus the exact value of a selected model.
+
+\section{Results}\label{sec:results}
+\subsection{VUS: exact evaluation against public libraries}
+\begin{table*}[t]
+\centering\small
+\caption{VUS at width 30, complete eight-model calls. Geometric mean per-series speedup of \SEStream{} (95\% paired-series intervals adjusted over three collections). The last column compares matched ROC+PR outputs against unchanged Benchopt (radix pair). Public-library ratios combine algorithm and runtime-language effects; the compiled dense column isolates support compression. Apple M1 Pro.}
+\label{tab:primary}
+\begin{tabular}{lrllll}
+\toprule
+Collection & Cases & \SESingle{} / \SEStream{} & Dense / \SEStream{} & fast-VUS / \SEStream{} & Benchopt / radix pair\\
+\midrule
+NAB & 20 & 1.496 [1.428, 1.566] & 3.543 [3.338, 3.713] & 30.513 [27.399, 33.652] & 27.284 [25.680, 28.780]\\
+SMAP & 17 & 1.271 [1.242, 1.302] & 3.693 [3.196, 4.191] & 25.772 [22.941, 28.940] & 34.567 [31.285, 38.479]\\
+SMD & 36 & 1.207 [1.193, 1.221] & 3.956 [3.736, 4.125] & 25.172 [23.475, 26.695] & 44.160 [41.109, 47.075]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:primary} gives the primary result. \SEStream{} is faster than \SESingle{} on all 73 cases (smallest case ratio 1.132), and exact fast-VUS takes 25.2--30.5 times longer. Complete workflows that read stored scores and write the decision show the same order: fast-VUS needs 1.083, 1.170 and 6.376 s on NAB, SMAP and SMD versus 0.047, 0.053 and 0.282 s for \SEStream{} (ratios 22.2--23.0), and against unchanged Benchopt with matched ROC+PR the workflow ratios are 25.3, 32.1 and 40.9. All exact implementations agree within $1.11\cdot10^{-15}$ in PR with identical winner sets. Equal-weighting the nine SMD label blocks gives \SESingle{}/\SEStream{} 1.217 [1.191, 1.246] and fast-VUS/\SEStream{} 23.76 [20.68, 26.59]; the 18 cases whose label geometry is absent from development give 1.220 [1.191, 1.253].
+
+\paragraph{Reproduction on a second CPU.} A fresh one-command execution on hosted Linux (AMD EPYC 7763) regenerated all scores and passed both record audits. At width 30, \SESingle{}/\SEStream{} case ratios are 1.886, 1.580 and 1.340, all 73 cases favor \SEStream{}, fast-VUS workflow ratios are 20.06, 20.28 and 16.17, and matched Benchopt workflow ratios are 22.38, 30.40 and 42.55 (hosted-runner load is uncontrolled; hosts are not pooled). Table~\ref{tab:width} shows the secondary width 100: the ordering is unchanged, and gains over dense and public libraries grow with width.
+
+\begin{table*}[t]
+\centering\small
+\caption{Width sensitivity. Geometric-mean case speedups of \SEStream{} over each comparator at maximum width 100 (Apple M1 Pro) and \SESingle{}/\SEStream{} on the Linux host at widths 30 and 100 (three-collection adjusted 95\% intervals). Width 30 is the primary width and is never replaced by a more favorable width.}
+\label{tab:width}
+\begin{tabular}{lrlllll}
+\toprule
+ & & \multicolumn{3}{c}{Apple, width 100} & \multicolumn{2}{c}{Linux, \SESingle{}/\SEStream{}}\\
+Coll. & Cases & \SESingle{}/\SEStream{} & Dense/\SEStream{} & fast-VUS/\SEStream{} & width 30 & width 100\\
+\midrule
+NAB & 20 & 1.413 [1.379, 1.444] & 4.75 [4.10, 5.40] & 44.60 [40.64, 49.10] & 1.886 [1.732, 2.043] & 1.674 [1.612, 1.735]\\
+SMAP & 17 & 1.255 [1.215, 1.299] & 7.12 [5.89, 8.42] & 56.56 [49.57, 63.54] & 1.580 [1.526, 1.644] & 1.550 [1.514, 1.593]\\
+SMD & 36 & 1.221 [1.205, 1.237] & 8.49 [7.59, 9.31] & 56.46 [50.32, 62.25] & 1.340 [1.322, 1.359] & 1.374 [1.356, 1.393]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{How much of the gap is algorithmic?}
+\begin{table*}[t]
+\centering\small
+\caption{Attribution controls at width 30 on the 73 series (Apple M1 Pro; three-collection adjusted intervals). Left: a one-expression patch to fast-VUS that replaces its threshold list by the distinct maximum-support scores (global counts and all other code unchanged). Right: an optimized compiled direct-ramp support-cumsum control with matched validation, radix ordering and global counts; ratios below one favor the control. Neither control is an upstream release.}
+\label{tab:controls}
+\begin{tabular}{lllll}
+\toprule
+ & fast-VUS / patched & Patched / \SEStream{} & Control / \SESingle{} & Control / \SEStream{}\\
+\midrule
+NAB & 1.654 [1.496, 1.842] & 17.956 [14.605, 21.626] & 0.910 [0.905, 0.915] & 1.357 [1.291, 1.427]\\
+SMAP & 2.274 [2.149, 2.401] & 11.534 [10.190, 12.994] & 0.960 [0.945, 0.973] & 1.201 [1.180, 1.224]\\
+SMD & 2.968 [2.842, 3.089] & 8.396 [7.891, 8.794] & 0.978 [0.969, 0.985] & 1.166 [1.158, 1.174]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+Table~\ref{tab:controls} limits attribution, and we report it as a limit. The patch alone, which is exactly the PR inactive-event corollary, makes fast-VUS 1.65--2.97 times faster, so threshold restriction by itself is not a deep primitive. The remaining 8.4--18.0 times between the patch and \SEStream{} includes NumPy versus compiled implementation effects and does not supply the ROC correction. The compiled direct-ramp control is \emph{faster than} \SESingle{} on all 73 cases (ratios 0.910--0.978), so we do not claim a runtime advantage for the two-distance geometry over an optimized direct-ramp method on this panel; \SEStream{} remains 1.17--1.36 times faster than the control through shared preparation and width work. The matched dense control is 3.5--4.0 times slower than \SEStream{}, so support elimination, not language, explains the public-library gap that is not covered by the patch.
+
+\begin{table}[t]
+\centering\small
+\caption{Long recordings (separately frozen; $M=8$, width 30, Apple M1 Pro): medians of three complete workflow passes in seconds. Intervals are unadjusted paired-trial intervals on fixed inputs, not population inference. Pair: Benchopt/radix ROC+PR workflow ratio.}
+\label{tab:long}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrlr}
+\toprule
+Coll. & Ser. & Stream & fast-VUS & Single & fast-VUS/stream & Pair\\
+\midrule
+MITDB & 8 & 2.300 & 53.141 & 2.806 & 22.10 [19.00, 25.00] & 29.50\\
+SWaT & 1 & 0.245 & 4.339 & 0.266 & 17.62 [16.37, 18.90] & 25.66\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Operating range.} Support elimination helps when support is sparse. At width 30, maximum-support fractions are 0.0759--0.223 (NAB), 0.00799--0.140 (SMAP) and 0.00384--0.1148 (SMD). In a controlled study ($n=100{,}000$, $M=8$) with positive fraction 0.9 the dense/\SESingle{} ratio is 0.980 [0.962, 0.9994], i.e. no gain; the ratio is 1.065 at width 0 and 16.36 at width 300; and with $M=1$ sharing yields only 1.023. On eight MITDB and one SWaT recording (419,919--650,000 points; Table~\ref{tab:long}) the fast-VUS workflow takes 23.10 and 17.70 times longer than \SEStream{} (MITDB 53.14 s versus 2.30 s), while the sharing gain over \SESingle{} (1.220, 1.086) has intervals including one. Batching also raises peak memory: at positive fraction 0.5 and $n=500{,}000$, peak RSS is 225.0 MiB for \SEStream{} versus 175.2 MiB for \SESingle{} (Appendix~\ref{app:more}).
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.92\textwidth]{figures/pvldb_operating_range.pdf}
+\caption{Controlled operating-range study (one factor varied from a common $n=100{,}000$, $M=8$, positive fraction 0.01, $K=1$, width-30 anchor; four cyclic orders). Legend: ``Released'' is \SESingle{}, ``Klein exact'' is fast-VUS, ``stream'' is \SEStream{}. Descriptive paired-trial ratios of evaluator cost, not detector accuracy.}
+\label{fig:operating}
+\end{figure*}
+
+\subsection{What exactness changes}
+\begin{table}[t]
+\centering\small
+\caption{Approximation versus exact, holding scores and labels fixed. Per collection: cases with a changed numerical winner set, cases whose approximate winner set has regret $\ge0.01$, and the maximum regret. VUS uses fast-VUS at 250 and 1,000 thresholds; range F1 uses the 100-grid versus observed thresholds ($\alpha=.2$).}
+\label{tab:fidelity}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{VUS, 250} & \multicolumn{2}{c}{VUS, 1000} & \multicolumn{3}{c}{Range F1, grid 100}\\
+ & chg & $\ge.01$ & max & chg & max & chg & $\ge.01$ & max\\
+\midrule
+NAB (20) & 0 & 0 & 0 & 0 & 0 & 7 & 5 & .439\\
+SMAP (17) & 6 & 3 & .05835 & 1 & .00345 & 5 & 2 & .150\\
+SMD (36) & 8 & 1 & .05431 & 2 & .00283 & 12 & 5 & .127\\
+\midrule
+Total (73) & 14 & 4 & .05835 & 3 & .00345 & 24 & 12 & .439\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:fidelity} answers Q2 on this panel. A 250-threshold VUS changes the numerical winner set in 14 of 73 series (all in SMAP or SMD), four of them with regret at least 0.01 and a largest regret of 0.0584; at 1,000 thresholds three sets change with no regret at least 0.01. For range F1, replacing the 100-grid by exact observed thresholds changes 24 of 73 winner sets; 15 have no overlapping winning model and 12 incur regret of at least 0.01 (largest 0.439). On this workload the exact VUS evaluator is also 7.3--11.3 times faster than the 250-threshold workflow, so exactness need not cost time. We do not claim that approximation always selects a worse detector, that VUS is the right application utility, or that these are improvements in detector accuracy: these are oracle selection effects of the metric computation on fixed score vectors, and rank changes under metric approximation are not by themselves a new discovery.
+
+\subsection{Range F1}
+\begin{table}[t]
+\centering\small
+\caption{Range F1, geometric-mean speedup over the fused compiled raster scan (three-collection adjusted 95\% intervals, wins in case medians). Apple rows: original M1 Pro run; Linux rows: fresh EPYC 7763 run. Hosts are not pooled.}
+\label{tab:range}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrr}
+\toprule
+Host / coll. & Grid100 raster/bucket & All thresholds raster/sweep & wins\\
+\midrule
+Apple NAB & 1.719 [1.625, 1.814] & 27.80 [18.74, 41.94] & 20/20\\
+Apple SMAP & 1.994 [1.817, 2.252] & 21.44 [8.57, 43.14] & 16/17\\
+Apple SMD & 1.969 [1.884, 2.095] & 128.08 [95.09, 154.61] & 36/36\\
+\midrule
+Linux NAB & 1.900 [1.616, 2.239] & 29.35 [18.81, 46.08] & 20/20\\
+Linux SMAP & 2.898 [2.624, 3.260] & 27.76 [11.63, 53.75] & 16/17\\
+Linux SMD & 3.574 [3.412, 3.789] & 163.60 [125.92, 193.02] & 36/36\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:range} compares four same-output methods (vectorized prefix recomputation, fused compiled raster, sorted sweep, query bucketing) with maximum curve discrepancy $3.00\cdot10^{-15}$ and no cross-method winner disagreement. The sweep wins by 21--128 times at observed thresholds. It loses on one SMAP series (SMAP534, whose eight profiles have 3--11 distinct scores): raster takes 0.838 ms versus 2.012 ms, so low distinct cardinality can favor scanning. For the fixed 100-query contract, bucketing wins on all 73 case medians by 1.72--1.99 times on the Apple host. Exhaustive evaluation is not free relative to the cheapest grid method: in a post-review descriptive comparison of recorded case medians the observed-threshold sweep costs 2.19, 2.14 and 3.01 times our 100-grid bucket evaluator on NAB, SMAP and SMD (different query contracts, so not a same-output ratio and not a prespecified endpoint). Against public implementations the gap is much larger (501, 272 and 384 times for the TSB-AD grid call on the shortest recordings per collection), but these combine algorithm and runtime and are not evidence of algorithmic gain; the fused compiled scan is.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.92\textwidth]{figures/range_sweep_cases.pdf}
+\caption{All 73 original Apple range-metric cases (Section~\ref{sec:results}). Left: raster/sweep time at observed thresholds versus mean distinct queries per profile (the SMAP534 loss is visible). Right: raster/bucket time at 100 queries versus series length. Descriptive fixed-panel observations, not controlled interventions.}
+\label{fig:rangecases}
+\end{figure*}
+
+\subsection{An application-level limit}
+To test an existing consumer, we replace the VUS callback of unchanged TSB-AD \texttt{get\_metrics}~\cite{tsbad} by exact Benchopt ROC+PR or our radix pair on the longest primary series ($n=28{,}696$, width 125, eight profiles, four complete passes). VUS time falls from 0.9289 to 0.01406 s (66.07 times), but the nine-metric workflow falls only from 34.260 to 33.234 s (1.031 times), because VUS is 2.70--2.72\% of the baseline and other metrics dominate. All nine outputs agree within $3.44\cdot10^{-15}$. The large VUS-specific speedups must therefore not be read as end-to-end benchmark speedups.
+
+\section{At benchmark scale}\label{sec:scale}
+The 73-series panel is small and was reused from earlier work. This section repeats the question on the scale used by FastVUS~\cite{fastvus2026} (870 series, 32 detectors).
+
+\paragraph{Frozen protocol.} Data, detectors, settings, thresholds, decision rules and even the wording rule below were fixed before any metric was computed on these scores; the files are hashed in the artifact. We already knew the 73-series result and an earlier 128-series MSAD result, so this is a larger replication, not a blind test.
+
+\paragraph{Corpus 1: TSB-AD-U} All 870 series, scored by 32 unmodified detectors of the TSB-AD code (commit \texttt{2d7471e}) using the protocol's settings (published univariate choices where available, defaults otherwise, period 1 for Sub\_MCD), giving \ScalePairsB{} successful pairs; four extra period variants bring the total to \ScalePairsBall{} and are excluded from detector selection. Each pair had 120 CPU seconds (180 for the first pair in a fresh process) and 2\,GB; pairs over budget count as failures. The 32 were chosen by cost, before any metric: slower deep models are left out, so this is not a leaderboard. Of the 870 series, 747 are named in files of our earlier studies, and we report the other 123 separately.
+
+\paragraph{Corpus 2: MSAD} Public scores of 12 detectors~\cite{sylligardos2023} on \ScaleSeriesA{} series, \ScalePairsA{} pairs. These scores are stored with two decimals, so a 100-point grid almost enumerates them, and range F1 on this corpus is a weak test. The corpora share raw sources; no identical label or value array occurs in both, but overlapping excerpts are possible, and we never pool them.
+
+\paragraph{Loss.} For each series we pick the detector with the best grid value and report the best all-threshold value minus the all-threshold value of the pick. The grids are the defaults: 100 evenly spaced thresholds for range F1 in TSB-AD, and 250 rank-spaced thresholds in the original VUS. Intervals resample dataset groups. The wording rule was: a loss of at least 0.01 on 10\% of series across three groups is ``often'', 5--10\% ``sometimes'', below 5\% ``rarely''.
+
+\begin{table*}[t]
+\centering\small
+\caption{How often a default grid picks a detector that loses at least 0.01 under all thresholds. Share in percent with a 95\% group-bootstrap interval; groups with at least one loss; largest loss; whether the detector with the best mean rank changes.}
+\label{tab:scale}
+\begin{tabular}{lrrrrrr}
+\toprule
+Series set & Series & Loss $\ge.01$ & Share [95\% CI] & Groups & Max loss & First changes\\
+\midrule
+\tabinput{scale_table}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Result.} Table~\ref{tab:scale} gives all cells. \emph{The registered bar was not met.} On the 350-series evaluation list the 100-threshold range-F1 grid loses at least 0.01 on \SEvaRfHit{} series, \SEvaRfPct\% [\SEvaRfLo, \SEvaRfHi], in \SEvaRfGrp{} groups; the bar was 10\% in three groups, or a new first place in mean rank. Among the 13 detectors that scored all 350 series, \SEvaRfFirstC{} is first under both. By our wording rule the default grid \SEvaRfWord{} changes the choice. The result is sensitive to how failures are ranked: if a failed pair counts as last and all 32 detectors are ranked, first place moves from PrismAD (mean rank 7.30 against 7.46) to MSGeomAD (7.38 against 7.62), a narrow margin; on the 268 series that all 32 detectors scored, MSGeomAD is first under both. As a sensitivity check fixed before any metric was seen, we reran on a quiet host the 86 pairs of at most 130{,}400 points that had hit the CPU limit. With the same limit 39 finished (24 of the 54 that count toward the 32 detectors). Adding them leaves the decision and every TSB-AD-U share and interval in Table~\ref{tab:scale} unchanged; the failed-last mean ranks move by at most 0.01 for these two detectors.
+
+For VUS-PR with 250 thresholds at the benchmark's width, the share is \SEvaVuPct\% on the evaluation list, \SAllVuPct\% [\SAllVuLo, \SAllVuHi] on all 870 series and \SMsVuPct\% [\SMsVuLo, \SMsVuHi] on MSAD. The interval on 870 series is wide because three groups (UCR, WSD, YAHOO) hold 94 of the \SAllVuHit{} losses; with every group weighted equally the share is 5.1\%. Among detectors with complete scores, first place is unchanged within each comparison. Typical value errors are small and the tail is not: on TSB-AD-U the absolute difference between 250 and all thresholds has median \SAllVuGapMed{} and 95th percentile \SAllVuGapHi{}. On the 123 series never named in our earlier files the shares are 2.4\% (range F1) and 7.3\% (VUS-PR), from only six groups.
+
+\begin{table}[t]
+\centering\small
+\caption{Exploratory: VUS-PR selection losses by $h=250\times$ the anomalous fraction, the number of grid thresholds expected on anomalous points if ranks were random. Series, series with loss $\ge.01$, share in percent, and 95th percentile of the absolute value difference.}
+\label{tab:when}
+\setlength{\tabcolsep}{2.5pt}
+\footnotesize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{TSB-AD-U} & \multicolumn{4}{c}{MSAD}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & $n$ & loss & \% & p95 & $n$ & loss & \% & p95\\
+\midrule
+\tabinput{when_table}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{When the grid matters.} The construction in Appendix~\ref{app:grid} fails because the grid steps over the anomaly. We checked, after seeing the registered result, whether the same mechanism explains real losses (Table~\ref{tab:when}). When fewer than one grid threshold is expected on anomalous points, the 250-threshold VUS-PR picks a losing detector on \WhenBFirst\% of TSB-AD-U and \WhenAFirst\% of MSAD series. When at least 2.5 are expected, losses occur on \WhenBHighHit{} of \WhenBHighN{} and \WhenAHighHit{} of \WhenAHighN{} series. The bins were fixed before the split was computed on either corpus, but the analysis was not registered and the corpora share raw sources. It suggests a simple check: compute all thresholds when anomalous points are fewer than about 1\% of the series, and expect the 250-point grid to be adequate for selection otherwise. A finer grid removes most of the problem: on TSB-AD-U the share of series with a loss falls from \SAllVuPct\% at 250 thresholds to 3.8\% at 1{,}000 and 1.6\% at 2{,}000, and the remaining losses again sit mostly where few grid points reach the anomaly (28 of 33 and 10 of 14 at $T\times$ anomalous fraction below 2.5). So the case for all thresholds is that they cost no more here and need no such check, not that every grid fails. Range F1 shows no such pattern; its grid is spaced in score value, not in rank, so rarity of anomalies is not what makes it fail.
+
+\begin{table}[t]
+\centering\small
+\caption{Wall-time ratio on \BenchPairs{} pairs sampled evenly over length deciles (including 14 period variants): median and 95\% interval by length tercile, one thread, PR only except rows marked $^*$ (ROC and PR). Above one, our evaluator is faster. The original implementation ran on 18, 20 and 2 pairs in the three terciles. FastVUS uses $L=128$ per side and ours $L=256$ in total, the same widest region. FastVUS is NumPy and ours is Numba-compiled, so these are ratios between implementations, not algorithms.}
+\label{tab:bench}
+\setlength{\tabcolsep}{2pt}
+\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+ & Short & Middle & Long\\
+\midrule
+\tabinput{bench_table}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{FastVUS on the same inputs.} Table~\ref{tab:bench} compares times. Our all-threshold evaluator is faster than FastVUS at 250, 2{,}000 and all thresholds in every length tercile, which is the condition we had registered for using the word. The advantage is smallest on long series and is not uniform: FastVUS with 250 thresholds was faster on 13 of the \BenchPairs{} pairs, by up to 2.6 times. In absolute terms both are cheap: the median call takes 1.6\,ms for ours and 4.1\,ms for default FastVUS, against 1.2\,s for the original implementation with 250 thresholds, which computes ROC and PR together, on 40 pairs of length at most 20{,}000. We did not measure the GPU version of FastVUS.
+
+Against its own all-threshold value, FastVUS with 250 thresholds is off by \FvErrAMed{} at the median and \FvErrAMax{} at most; with its default cap of 2{,}000 the figures are \FvErrBMed{} and \FvErrBMax{}. The default is therefore already close to exact for its own definition. Its cap also differs from the grid studied above: it spaces thresholds evenly in cumulative true-positive mass, not in rank. The 250-threshold rank grid on the same pairs has a 95th-percentile error of \GridErrHi{} and a maximum of \GridErrMax{}, so our selection results describe the rank grid and should not be read as results about FastVUS; we did not measure selection with its cap. All-threshold FastVUS was skipped on \BenchSkip{} pairs whose dense arrays would exceed 1.5\,GB. The two definitions differ by \DefGapMed{} at the median (95th percentile \DefGapHi{}); this is a difference between targets, not an error of either.
+
+\section{Related work}
+The VUS operator and its optimized versions are the closest work~\cite{paparrizos2022,boniol2025}; we preserve the operator. PATE and CCE define different metrics whose speeds are not equal-output baselines~\cite{ghorbani2024pateproximityawaretimeseries,zhong2025cceconfidenceconsistencyevaluationtime}. Formal analyses of 37 metrics exclude score-based volume metrics from their scope~\cite{wagner2025formallyexploringtimeseriesanomaly}, and metric taxonomies address application requirements~\cite{yang2026problemorientedtaxonomyevaluationmetrics}. Faster VUS computation and an adaptive buffer rule are studied by FastVUS and AutoVUS~\cite{fastvus2026}, discussed in Section~\ref{sec:prior}. Benchmarks and selection work (TSB-AD, TAB, TSB-AutoAD, RAMSAD, mTSBench) consume such metrics; our operator is a possible component of them, not a replacement benchmark~\cite{tsbad,qiu2025tabunifiedbenchmarkingtime,liu2025autoad,panourgias2026retrievaltrainingsimilaritysearchbased,mtsbench}. Analyses of reporting choices show that metric and protocol choices change conclusions~\cite{lyu2026didactuallyfixit}; ours fixes labels and scores and varies only the metric computation. Preliminary VUS acceleration on CPU and GPU exists~\cite{sylligardos2025,ffvus2026}; we make no claim against unmeasured GPU evaluators.
+
+\section{Discussion}
+\paragraph{Implications for benchmark users.} Our evidence supports three narrow statements. First, for the pinned VUS and for flat range F1, there is no need to trade exactness for time when scores are stored: the exact evaluator is faster than a 250-threshold public call for VUS and costs about 2--3 times a 100-grid bucket evaluator for range F1. Second, a coarse grid changes some decisions but not most. On the small panel it changed the winner on 14 of 73 (VUS) and 24 of 73 (range F1) series; at benchmark scale a loss of at least 0.01 occurs on 5--12\% of TSB-AD-U series, and the mean-rank winner is stable among detectors with complete scores. For VUS the risk sits in series with rare anomalies (Table~\ref{tab:when}), where the exact value should be used; elsewhere the default grid is usually adequate for choosing a detector. Third, the benefit to a whole benchmark depends on its other metrics: in the measured consumer, Amdahl's law limited the gain to 1.031 times, so users should profile their own pipeline before expecting a speedup. Cross-platform differences in generated scores (below and in Appendix~\ref{app:more}) are a reminder that selection effects are properties of fixed score vectors, and a deployed benchmark should store the scores it evaluates.
+
+\paragraph{Cross-host check.} On the Linux host (regenerated scores) the 250-threshold VUS approximation changes 13 winner sets with three losses of at least .01 (14 and four on Apple); range-F1 selection counts remain 24/15/12, though two SMD series exchange status and the maximum SMD regret is .0797 instead of .127. The qualitative conclusion is stable but individual cases are not.
+
+\section{Limitations and threats to validity}
+(i) The timing panel is 73 short-to-moderate univariate series, reused from earlier studies of this evaluator; dependence among SMD label sequences narrows inference, and intervals describe this workload. (ii) Public-library speedups combine algorithm and implementation language; only the compiled controls isolate algorithms, and they show smaller gains (Table~\ref{tab:controls}). (iii) Mathematical statements assume unit-cost metric arithmetic; floating-point agreement is numerical, not bitwise, and generated detector scores differ across platforms even with pinned packages (Appendix~\ref{app:more}). (iv) Results hold for the pinned VUS semantics and flat reciprocal-cardinality range F1, not other VUS ramps or merging conventions. (v) Dense support, many fragments and low-cardinality scores are loss or neutral regimes. (vi) All costs are CPU and evaluation-only: detector fitting, cold storage and end-to-end benchmark gains are outside the claim, and the measured consumer gain is 1.031 times. (vii) The selection experiments describe oracle effects on fixed scores, not deployable label-free selection. (viii) The benchmark-scale study uses detectors that fit a small CPU budget, and most of its series had been named in our earlier files. Of its 27{,}840 planned pairs 446 failed, mostly on series longer than 80{,}000 points, and the host was busy, so a CPU limit can bind earlier than on a quiet one. (ix) Its timings come from a laptop that ran other jobs (one-minute load \BenchLoad{} at the median, \BenchLoadMax{} at most, our own process included). The run started below load 4 as registered; 22 pairs were recorded slightly above it, and dropping them leaves the comparison unchanged.
+
+\section{Reproducibility}
+For the 73-series panel, inputs and outputs are bound by SHA-256: the public archive, each raw member, decoded observations, labels, generated scores, method sources, trial orders and output records. One command creates a new isolated workspace, downloads pinned sources, generates scores and executes the VUS and range studies; an independent auditor that imports no metric producer reconstructs paired intervals, winner sets and principal table entries for that panel, and corruption tests (changed intervals, fabricated summaries, replaced inputs, duplicated cases, false regret) are rejected. Fresh execution on a second CPU additionally exercises the whole pipeline. Environment: Python 3.12.4, NumPy 1.26.4, Numba 0.59.1, scikit-learn 1.8.0, SciPy 1.17.1. The artifact link is given at the end of the paper. Mathematical statements use unit-cost arithmetic; experiments give numerical, not bitwise, agreement. We do not pool the Apple and Linux hosts.
+
+\section{Conclusion}
+Exact all-threshold evaluation of VUS and range F1 does not need repeated full scans: inactive VUS thresholds reduce to closed-form rectangles given complete ties and a ROC predecessor term, and range-F1 statistics update locally per activation. Against a strong compiled conventional baseline the gain is modest (1.17--1.36 times for VUS), but exact evaluation is cheap enough to be the default. At benchmark scale the usual grids are often good enough for choosing a detector: the range-F1 grid did not reach the bar we had set for a frequent effect. For VUS they are not good enough when anomalous points are rarer than about 1\% of the series, and there the exact value, or a grid of a few thousand thresholds, should be reported. The end-to-end benefit for a multi-metric benchmark is small (1.031 times) and depends on the consumer.
+
+\paragraph{Artifact.} Code, frozen protocol, per-pair results and analysis scripts: \url{https://github.com/mandu5/sparse-vus} (MIT). Raw series and detector scores are not redistributed; scripts rebuild them from the public archives.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\appendix
+\section{Proofs}\label{app:proofs}
+\paragraph{Lemma~\ref{lem:inactive}.} A newly admitted position outside $S_L$ has zero weight at every width $w\le L$ and belongs to no expanded interval, so $T,B,P,N,H,R$ do not change; only $C$ increases. Since $F=(C-T)/N$ with fixed $T,N$, the intermediate ROC points move horizontally at constant height, and the increments $\Delta C/N$ telescope. PR gains no recall, hence zero area. All positions tied with an active score enter at its global threshold, so the counts $c^>,c^\ge$ must include off-support positions.
+
+\paragraph{Lemma~\ref{lem:two}.} Every active ramp has weight at least $\sqrt{1-1/2}=1/\sqrt2$, so two active contributions sum to at least $\sqrt2>1$ and clip to one. If exactly one interval contributes, its distance determines the weight. Distances to ordered intervals are monotone moving away on each side, so the two neighbors on each side contain the two nearest intervals.
+
+\paragraph{Theorem~\ref{thm:vus}.} Extract original intervals and maximum support in $O(n)$ time. Sort the $Q$ support scores and group equal values; binary-search all $n$ scores among these groups to obtain complete global counts without sorting off-support scores, at cost $O(n\log(Q{+}1))$. At each width, compute support weights, component membership, grouped masses and first component-hit events in $O(Q+K)$ time, where $K\le Q$. A scan of the at most $Q$ event groups integrates the preceding rectangles, tied transitions and the terminal ROC tail; by Lemma~\ref{lem:inactive} it equals the exhaustive target in exact arithmetic. Streaming the width mean uses input-, support- and interval-sized arrays. For finite binary64 scores, normalize signed zeros, complement the bit pattern of negatives and flip the sign bit of nonnegatives to obtain an order-preserving key, and order the 64-bit keys with eight stable byte-counting passes in $O(n)$; a temporal scan with a monotone interval pointer computes nearest distances and owners in $O(Q+K)$.
+
+\paragraph{Shared evaluation.} Label-only preparation costs $O(n+Q+K)$; ranking and global counts for $M$ vectors cost $O(Mn)$; at one width the geometry costs $O(Q+K)$ and the $M$ grouped scans $O(M(Q+K))$. Summing over widths gives $O(Mn+(L{+}1)MQ)$. Retained workspace is $O(MQ+n+Q+K)$; the public call has an additional $M\times n$ validation temporary, so memory is not support-only.
+
+\section{Range F1 details}\label{app:range}
+The definition is in Section~\ref{sec:targets}.
+\paragraph{Proof of Proposition~\ref{prop:local}.} If the activated position $i$ lies in true interval $T_j$, increment $m_j$ and change $r_j$ by $1-\ind\{i{-}1\text{ active in }T_j\}-\ind\{i{+}1\text{ active in }T_j\}$; replace only this interval's overlap term and add the existence reward on its first hit. If $i$ is outside every true interval it cannot connect two fragments inside one contiguous $T_j$, so recall is unchanged. For precision, subtract each existing adjacent component's contribution and add the merged interval's contribution; prefix counts of true points and true-interval starts recover $u(C)$ and $h(C)$ in constant time. An active neighbor of an inactive point must be a current component endpoint, so two endpoint arrays identify adjacent components without union-find. Interior stale entries are never queried.
+
+\paragraph{Conventions.} Identities hold in real arithmetic for binary64 score comparisons; sums use compensated accumulation, with no length-independent rounding certificate. The strict observed-score query set excludes the all-active state below the minimum, so its maximum is not an unrestricted optimum over all masks.
+
+\section{A fixed uniform-rank grid can lose almost all PR area}\label{app:grid}
+The proposition concerns the uniform-rank sampling rule of the pinned reference with all input scores distinct; it does not apply to adaptive threshold selection.
+\begin{proposition}
+Fix an integer budget $T\ge2$, a maximum width $L\ge0$ and $\varepsilon>0$. There are binary-label, finite-score sequences for which the absolute difference between exact VUS-PR and the $T$-threshold VUS-PR exceeds $1-\varepsilon$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Take one anomaly interval of length $m$ with at least $\lfloor L/2\rfloor$ positions of padding on each side. Give its positives score ranks $2,\dots,m+1$, put the top score outside the maximum support, give buffer positions the next ranks and all others distinct lower scores, then append lower-scored negatives. For every $w\le L$ the $j$th original positive is admitted before any buffer point, so recall is $j/m$ and precision $j/(j{+}1)$, and exact VUS-PR is $E_m=\frac1m\sum_{j=1}^m\frac{j}{j+1}=1-\frac{H_{m+1}-1}{m}$ with $H_k$ the harmonic numbers. The grid has one-based ranks $1+\lfloor j(n{-}1)/(T{-}1)\rfloor$; for large $n$ its second rank $k_n$ already contains all support, the first sampled recall is zero and the second has $\TP=A_w$, so precision is $A_w/k_n$ and no later threshold adds area. The sampled value is $\overline A/k_n$ with $\overline A\le m+L$. Choosing $m$ with $(H_{m+1}-1)/m<\varepsilon/2$ and then $n$ large gives exact area above $1-\varepsilon/2$ and sampled area below $\varepsilon/2$.
+\end{proof}
+
+\section{Additional results and protocol}\label{app:more}
+\paragraph{Scores differ across platforms.} All 73 generated score matrices differ bitwise between the Apple and Linux hosts, so Linux results are regenerated-input results, not an isolated CPU intervention. The 250-threshold VUS approximation changes 13 winner sets with three losses of at least .01 on Linux (14 and four on Apple); at 1,000 thresholds three sets change with no loss of .01 on either host. Aggregate range-F1 selection counts remain 24/15/12 on both, but SMD188 and SMD200 exchange winner-change and nonoverlap status, and the maximum SMD regret is .0797 instead of .127.
+
+\paragraph{Memory.} Median peak RSS (MiB, three fresh processes, $n=500{,}000$, $M=8$, width 30): positive fraction 0.01 gives 181.0 (\SESingle{}), 183.2 (geometry-only), 198.4 (\SEStream{}), 217.6 (dense); positive fraction 0.5 gives 175.2, 188.1, 225.0 and 210.6. Peak RSS includes interpreter, libraries and inputs and is not auxiliary space.
+
+
+\paragraph{Reproducibility.} For the 73-series panel the artifact binds the public archive, raw members, decoded observations, labels, scores, method sources, trial orders and outputs by SHA-256; one command creates an isolated workspace, downloads pinned sources, generates scores and runs the studies, and independent auditors, which import no metric producer, reconstruct the principal table fields for that panel. Recorded environment: Python 3.12.4, NumPy 1.26.4, Numba 0.59.1, pandas 3.0.1, scikit-learn 1.8.0, SciPy 1.17.1. Pinned third-party revisions are: official VUS \texttt{467bace0}, fast-VUS \texttt{1bae859f}, Benchopt \texttt{2b55ccb1}, TSB-AD \texttt{303dffbf}.
+
+\end{document}

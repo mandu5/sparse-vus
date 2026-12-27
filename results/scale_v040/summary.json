@@ -1,0 +1,2444 @@
+{
+ "pairs": {
+  "A": 22608,
+  "B": 30769,
+  "B_main": 27394,
+  "series_A": 1884,
+  "series_B": 870
+ },
+ "B_eva350|rangeF1_100": {
+  "series": 350,
+  "pairs": 10953,
+  "groups": 23,
+  "hit": 30,
+  "share": 0.08571428571428572,
+  "ci95_cluster": [
+   0.052832801458855716,
+   0.1371890174277113
+  ],
+  "hit_groups": [
+   "CATSv2",
+   "IOPS",
+   "LTDB",
+   "MITDB",
+   "NAB",
+   "SMAP",
+   "SMD",
+   "SVDB",
+   "SWaT",
+   "TODS",
+   "UCR",
+   "WSD",
+   "YAHOO"
+  ],
+  "share_macro": 0.17200234467831485,
+  "share_worst_tie": 0.08857142857142856,
+  "share_best_tie": 0.08285714285714285,
+  "any_loss": 0.16,
+  "loss_median": 0.0,
+  "loss_max": 0.44035164583750386,
+  "value_gap": {
+   "p50": 0.0018769820170861928,
+   "p95": 0.1338851457382798,
+   "p99": 0.33333333333333337,
+   "max": 0.9103955582762617
+  },
+  "rank_complete": {
+   "detectors": 13,
+   "coarse_first": "PrismAD",
+   "full_first": "PrismAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     3.144
+    ],
+    [
+     "USAD",
+     6.013
+    ],
+    [
+     "HSF_U",
+     6.044
+    ]
+   ],
+   "full_top3": [
+    [
+     "PrismAD",
+     3.174
+    ],
+    [
+     "USAD",
+     5.516
+    ],
+    [
+     "GravBits",
+     5.969
+    ]
+   ],
+   "kendall": 0.8974358974358972
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "PrismAD",
+   "full_first": "MSGeomAD",
+   "first_changes": true,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     7.303
+    ],
+    [
+     "MSGeomAD",
+     7.46
+    ],
+    [
+     "KNN_MeanRef",
+     9.299
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     7.377
+    ],
+    [
+     "PrismAD",
+     7.624
+    ],
+    [
+     "KNN_MeanRef",
+     8.561
+    ]
+   ],
+   "kendall": 0.9021195309346992
+  }
+ },
+ "B_eva350|vuspr_tsb_250": {
+  "series": 350,
+  "pairs": 10953,
+  "groups": 23,
+  "hit": 22,
+  "share": 0.06285714285714286,
+  "ci95_cluster": [
+   0.02061156735977634,
+   0.09977850589160205
+  ],
+  "hit_groups": [
+   "IOPS",
+   "MGAB",
+   "OPPORTUNITY",
+   "SMD",
+   "UCR",
+   "WSD",
+   "YAHOO"
+  ],
+  "share_macro": 0.03723989376163289,
+  "share_worst_tie": 0.06571428571428571,
+  "share_best_tie": 0.06285714285714286,
+  "any_loss": 0.12571428571428572,
+  "loss_median": 0.0,
+  "loss_max": 0.35752009316637734,
+  "value_gap": {
+   "p50": 0.0015652154475750968,
+   "p95": 0.10003959347203283,
+   "p99": 0.25480964538913836,
+   "max": 0.7960651828831415
+  },
+  "rank_complete": {
+   "detectors": 13,
+   "coarse_first": "PrismAD",
+   "full_first": "PrismAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     3.017
+    ],
+    [
+     "HSF_U",
+     4.623
+    ],
+    [
+     "POLY",
+     6.18
+    ]
+   ],
+   "full_top3": [
+    [
+     "PrismAD",
+     3.043
+    ],
+    [
+     "HSF_U",
+     4.634
+    ],
+    [
+     "POLY",
+     6.251
+    ]
+   ],
+   "kendall": 0.9230769230769229
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     5.796
+    ],
+    [
+     "PrismAD",
+     7.021
+    ],
+    [
+     "KNN_MeanRef",
+     9.311
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     6.04
+    ],
+    [
+     "PrismAD",
+     7.079
+    ],
+    [
+     "KNN_MeanRef",
+     9.353
+    ]
+   ],
+   "kendall": 0.9475806451612905
+  }
+ },
+ "B_eva350|vuspr_256_250": {
+  "series": 350,
+  "pairs": 10953,
+  "groups": 23,
+  "hit": 19,
+  "share": 0.054285714285714284,
+  "ci95_cluster": [
+   0.012928271441202475,
+   0.09482194386912096
+  ],
+  "hit_groups": [
+   "IOPS",
+   "MGAB",
+   "SMD",
+   "UCR",
+   "WSD",
+   "YAHOO"
+  ],
+  "share_macro": 0.030430077169207603,
+  "share_worst_tie": 0.054285714285714284,
+  "share_best_tie": 0.054285714285714284,
+  "any_loss": 0.15428571428571428,
+  "loss_median": 0.0,
+  "loss_max": 0.17663831946033898,
+  "value_gap": {
+   "p50": 0.001612363398148492,
+   "p95": 0.09526384985328978,
+   "p99": 0.24049974452247846,
+   "max": 0.7800072472824624
+  },
+  "rank_complete": {
+   "detectors": 13,
+   "coarse_first": "PrismAD",
+   "full_first": "PrismAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     2.963
+    ],
+    [
+     "HSF_U",
+     4.651
+    ],
+    [
+     "POLY",
+     5.963
+    ]
+   ],
+   "full_top3": [
+    [
+     "PrismAD",
+     2.963
+    ],
+    [
+     "HSF_U",
+     4.657
+    ],
+    [
+     "POLY",
+     6.04
+    ]
+   ],
+   "kendall": 0.9487179487179485
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     5.996
+    ],
+    [
+     "PrismAD",
+     6.786
+    ],
+    [
+     "KNN_MeanRef",
+     9.276
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     6.229
+    ],
+    [
+     "PrismAD",
+     6.856
+    ],
+    [
+     "KNN_MeanRef",
+     9.31
+    ]
+   ],
+   "kendall": 0.9475806451612905
+  }
+ },
+ "B_eva350|vuspr_40_250": {
+  "series": 350,
+  "pairs": 10953,
+  "groups": 23,
+  "hit": 26,
+  "share": 0.07428571428571429,
+  "ci95_cluster": [
+   0.025474822302224684,
+   0.11242662959530429
+  ],
+  "hit_groups": [
+   "IOPS",
+   "MGAB",
+   "OPPORTUNITY",
+   "SMD",
+   "UCR",
+   "WSD",
+   "YAHOO"
+  ],
+  "share_macro": 0.04339460861199991,
+  "share_worst_tie": 0.07714285714285714,
+  "share_best_tie": 0.07428571428571429,
+  "any_loss": 0.14285714285714285,
+  "loss_median": 0.0,
+  "loss_max": 0.2806872206278975,
+  "value_gap": {
+   "p50": 0.0014742414910401402,
+   "p95": 0.10014926928001423,
+   "p99": 0.28372771590816154,
+   "max": 0.8415494302007814
+  },
+  "rank_complete": {
+   "detectors": 13,
+   "coarse_first": "PrismAD",
+   "full_first": "PrismAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     2.983
+    ],
+    [
+     "HSF_U",
+     4.689
+    ],
+    [
+     "POLY",
+     6.169
+    ]
+   ],
+   "full_top3": [
+    [
+     "PrismAD",
+     3.011
+    ],
+    [
+     "HSF_U",
+     4.703
+    ],
+    [
+     "POLY",
+     6.231
+    ]
+   ],
+   "kendall": 0.9487179487179485
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     5.959
+    ],
+    [
+     "PrismAD",
+     6.826
+    ],
+    [
+     "KNN_MeanRef",
+     9.359
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     6.14
+    ],
+    [
+     "PrismAD",
+     6.899
+    ],
+    [
+     "KNN_MeanRef",
+     9.376
+    ]
+   ],
+   "kendall": 0.9475806451612905
+  }
+ },
+ "B_all|rangeF1_100": {
+  "series": 870,
+  "pairs": 27394,
+  "groups": 23,
+  "hit": 59,
+  "share": 0.067816091954023,
+  "ci95_cluster": [
+   0.04518909815146353,
+   0.11043879475893474
+  ],
+  "hit_groups": [
+   "CATSv2",
+   "IOPS",
+   "LTDB",
+   "MITDB",
+   "NAB",
+   "SMAP",
+   "SMD",
+   "SVDB",
+   "SWaT",
+   "TODS",
+   "UCR",
+   "WSD",
+   "YAHOO"
+  ],
+  "share_macro": 0.17018031819485582,
+  "share_worst_tie": 0.07126436781609195,
+  "share_best_tie": 0.06436781609195402,
+  "any_loss": 0.11724137931034483,
+  "loss_median": 0.0,
+  "loss_max": 0.44035164583750386,
+  "value_gap": {
+   "p50": 0.0016503880228323936,
+   "p95": 0.15720019731796728,
+   "p99": 0.3495636170140809,
+   "max": 0.9103955582762617
+  },
+  "rank_complete": {
+   "detectors": 13,
+   "coarse_first": "PrismAD",
+   "full_first": "PrismAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     3.691
+    ],
+    [
+     "HSF_U",
+     4.876
+    ],
+    [
+     "SR",
+     5.637
+    ]
+   ],
+   "full_top3": [
+    [
+     "PrismAD",
+     3.578
+    ],
+    [
+     "HSF_U",
+     4.999
+    ],
+    [
+     "SR",
+     5.54
+    ]
+   ],
+   "kendall": 0.769230769230769
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     7.025
+    ],
+    [
+     "KNN_MeanRef",
+     8.195
+    ],
+    [
+     "PrismAD",
+     8.358
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     6.883
+    ],
+    [
+     "KNN_MeanRef",
+     7.693
+    ],
+    [
+     "PrismAD",
+     8.344
+    ]
+   ],
+   "kendall": 0.7580645161290324
+  }
+ },
+ "B_all|vuspr_tsb_250": {
+  "series": 870,
+  "pairs": 27394,
+  "groups": 23,
+  "hit": 103,
+  "share": 0.11839080459770115,
+  "ci95_cluster": [
+   0.04021691771442799,
+   0.20541771925230476
+  ],
+  "hit_groups": [
+   "IOPS",
+   "MGAB",
+   "MITDB",
+   "OPPORTUNITY",
+   "SMD",
+   "UCR",
+   "WSD",
+   "YAHOO"
+  ],
+  "share_macro": 0.0508989399515112,
+  "share_worst_tie": 0.12413793103448276,
+  "share_best_tie": 0.11494252873563218,
+  "any_loss": 0.18850574712643678,
+  "loss_median": 0.0,
+  "loss_max": 0.6261343798756356,
+  "value_gap": {
+   "p50": 0.001813736335875258,
+   "p95": 0.1596488824246474,
+   "p99": 0.46134937844524804,
+   "max": 0.9716842157837455
+  },
+  "rank_complete": {
+   "detectors": 13,
+   "coarse_first": "PrismAD",
+   "full_first": "PrismAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     3.124
+    ],
+    [
+     "HSF_U",
+     3.87
+    ],
+    [
+     "POLY",
+     6.148
+    ]
+   ],
+   "full_top3": [
+    [
+     "PrismAD",
+     3.284
+    ],
+    [
+     "HSF_U",
+     3.959
+    ],
+    [
+     "SR",
+     5.8
+    ]
+   ],
+   "kendall": 0.8974358974358972
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     4.999
+    ],
+    [
+     "PrismAD",
+     7.186
+    ],
+    [
+     "KNN_MeanRef",
+     7.518
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     5.627
+    ],
+    [
+     "PrismAD",
+     7.598
+    ],
+    [
+     "KNN_MeanRef",
+     7.705
+    ]
+   ],
+   "kendall": 0.870967741935484
+  }
+ },
+ "B_all|vuspr_256_250": {
+  "series": 870,
+  "pairs": 27394,
+  "groups": 23,
+  "hit": 68,
+  "share": 0.07816091954022988,
+  "ci95_cluster": [
+   0.01532179548658035,
+   0.13762518512924432
+  ],
+  "hit_groups": [
+   "IOPS",
+   "MGAB",
+   "MITDB",
+   "SMD",
+   "UCR",
+   "WSD",
+   "YAHOO"
+  ],
+  "share_macro": 0.03442590572419621,
+  "share_worst_tie": 0.07816091954022988,
+  "share_best_tie": 0.07816091954022988,
+  "any_loss": 0.21149425287356322,
+  "loss_median": 0.0,
+  "loss_max": 0.274522826271022,
+  "value_gap": {
+   "p50": 0.0018603559696000957,
+   "p95": 0.14921469337274706,
+   "p99": 0.3803604567431261,
+   "max": 0.9882871558915366
+  },
+  "rank_complete": {
+   "detectors": 13,
+   "coarse_first": "PrismAD",
+   "full_first": "PrismAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     3.067
+    ],
+    [
+     "HSF_U",
+     3.859
+    ],
+    [
+     "POLY",
+     5.871
+    ]
+   ],
+   "full_top3": [
+    [
+     "PrismAD",
+     3.243
+    ],
+    [
+     "HSF_U",
+     3.963
+    ],
+    [
+     "POLY",
+     6.075
+    ]
+   ],
+   "kendall": 0.7179487179487178
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     5.071
+    ],
+    [
+     "PrismAD",
+     7.08
+    ],
+    [
+     "KNN_MeanRef",
+     7.368
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     5.747
+    ],
+    [
+     "PrismAD",
+     7.593
+    ],
+    [
+     "KNN_MeanRef",
+     7.628
+    ]
+   ],
+   "kendall": 0.7903225806451614
+  }
+ },
+ "B_all|vuspr_40_250": {
+  "series": 870,
+  "pairs": 27394,
+  "groups": 23,
+  "hit": 106,
+  "share": 0.12183908045977011,
+  "ci95_cluster": [
+   0.05405405405405406,
+   0.18036399170910034
+  ],
+  "hit_groups": [
+   "IOPS",
+   "MGAB",
+   "MITDB",
+   "OPPORTUNITY",
+   "SMD",
+   "UCR",
+   "WSD",
+   "YAHOO"
+  ],
+  "share_macro": 0.05497614755543841,
+  "share_worst_tie": 0.12643678160919541,
+  "share_best_tie": 0.11839080459770115,
+  "any_loss": 0.2045977011494253,
+  "loss_median": 0.0,
+  "loss_max": 0.3848278016525215,
+  "value_gap": {
+   "p50": 0.0017900651108856917,
+   "p95": 0.16570455379867388,
+   "p99": 0.44978793607257295,
+   "max": 0.9873049780330223
+  },
+  "rank_complete": {
+   "detectors": 13,
+   "coarse_first": "PrismAD",
+   "full_first": "PrismAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     3.088
+    ],
+    [
+     "HSF_U",
+     3.894
+    ],
+    [
+     "POLY",
+     6.07
+    ]
+   ],
+   "full_top3": [
+    [
+     "PrismAD",
+     3.198
+    ],
+    [
+     "HSF_U",
+     3.993
+    ],
+    [
+     "SR",
+     5.84
+    ]
+   ],
+   "kendall": 0.9230769230769229
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     5.084
+    ],
+    [
+     "PrismAD",
+     7.116
+    ],
+    [
+     "KNN_MeanRef",
+     7.549
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     5.682
+    ],
+    [
+     "PrismAD",
+     7.416
+    ],
+    [
+     "KNN_MeanRef",
+     7.654
+    ]
+   ],
+   "kendall": 0.8750000000000001
+  }
+ },
+ "B_not_eva|rangeF1_100": {
+  "series": 520,
+  "pairs": 16441,
+  "groups": 19,
+  "hit": 29,
+  "share": 0.05576923076923077,
+  "ci95_cluster": [
+   0.028416587218600076,
+   0.08755760368663594
+  ],
+  "hit_groups": [
+   "LTDB",
+   "SVDB",
+   "UCR",
+   "WSD",
+   "YAHOO"
+  ],
+  "share_macro": 0.08918048108369553,
+  "share_worst_tie": 0.05961538461538462,
+  "share_best_tie": 0.051923076923076926,
+  "any_loss": 0.08846153846153847,
+  "loss_median": 0.0,
+  "loss_max": 0.33333333333333337,
+  "value_gap": {
+   "p50": 0.0014903346369527504,
+   "p95": 0.1710083471384456,
+   "p99": 0.36101271865704077,
+   "max": 0.8823529411764706
+  },
+  "rank_complete": {
+   "detectors": 13,
+   "coarse_first": "PrismAD",
+   "full_first": "PrismAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     4.06
+    ],
+    [
+     "HSF_U",
+     4.089
+    ],
+    [
+     "SR",
+     4.531
+    ]
+   ],
+   "full_top3": [
+    [
+     "PrismAD",
+     3.849
+    ],
+    [
+     "HSF_U",
+     4.136
+    ],
+    [
+     "SR",
+     4.481
+    ]
+   ],
+   "kendall": 0.8717948717948716
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     6.733
+    ],
+    [
+     "KNN_MeanRef",
+     7.453
+    ],
+    [
+     "PrismAD",
+     9.068
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     6.551
+    ],
+    [
+     "KNN_MeanRef",
+     7.108
+    ],
+    [
+     "PrismAD",
+     8.828
+    ]
+   ],
+   "kendall": 0.8104838709677421
+  }
+ },
+ "B_not_eva|vuspr_tsb_250": {
+  "series": 520,
+  "pairs": 16441,
+  "groups": 19,
+  "hit": 81,
+  "share": 0.15576923076923077,
+  "ci95_cluster": [
+   0.04345513413506013,
+   0.32903713933125683
+  ],
+  "hit_groups": [
+   "IOPS",
+   "MITDB",
+   "UCR",
+   "WSD",
+   "YAHOO"
+  ],
+  "share_macro": 0.11233669292052495,
+  "share_worst_tie": 0.16346153846153846,
+  "share_best_tie": 0.15,
+  "any_loss": 0.23076923076923078,
+  "loss_median": 0.0,
+  "loss_max": 0.6261343798756356,
+  "value_gap": {
+   "p50": 0.002070075018464894,
+   "p95": 0.22633306495372563,
+   "p99": 0.5291641898452555,
+   "max": 0.9716842157837455
+  },
+  "rank_complete": {
+   "detectors": 13,
+   "coarse_first": "PrismAD",
+   "full_first": "PrismAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     3.195
+    ],
+    [
+     "HSF_U",
+     3.363
+    ],
+    [
+     "SR",
+     5.249
+    ]
+   ],
+   "full_top3": [
+    [
+     "PrismAD",
+     3.447
+    ],
+    [
+     "HSF_U",
+     3.505
+    ],
+    [
+     "SR",
+     4.779
+    ]
+   ],
+   "kendall": 0.9230769230769229
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     4.463
+    ],
+    [
+     "KNN_MeanRef",
+     6.311
+    ],
+    [
+     "PrismAD",
+     7.296
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     5.349
+    ],
+    [
+     "KNN_MeanRef",
+     6.595
+    ],
+    [
+     "PrismAD",
+     7.948
+    ]
+   ],
+   "kendall": 0.9274193548387099
+  }
+ },
+ "B_not_eva|vuspr_256_250": {
+  "series": 520,
+  "pairs": 16441,
+  "groups": 19,
+  "hit": 49,
+  "share": 0.09423076923076923,
+  "ci95_cluster": [
+   0.013944223107569721,
+   0.18300696936599573
+  ],
+  "hit_groups": [
+   "IOPS",
+   "MITDB",
+   "UCR",
+   "WSD",
+   "YAHOO"
+  ],
+  "share_macro": 0.09895365755651038,
+  "share_worst_tie": 0.09423076923076923,
+  "share_best_tie": 0.09423076923076923,
+  "any_loss": 0.25,
+  "loss_median": 0.0,
+  "loss_max": 0.274522826271022,
+  "value_gap": {
+   "p50": 0.0020714050531510653,
+   "p95": 0.20061514183978335,
+   "p99": 0.470248468862538,
+   "max": 0.9882871558915366
+  },
+  "rank_complete": {
+   "detectors": 13,
+   "coarse_first": "PrismAD",
+   "full_first": "PrismAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     3.138
+    ],
+    [
+     "HSF_U",
+     3.326
+    ],
+    [
+     "AutoEncoder",
+     5.631
+    ]
+   ],
+   "full_top3": [
+    [
+     "PrismAD",
+     3.432
+    ],
+    [
+     "HSF_U",
+     3.495
+    ],
+    [
+     "SR",
+     5.417
+    ]
+   ],
+   "kendall": 0.769230769230769
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     4.448
+    ],
+    [
+     "KNN_MeanRef",
+     6.085
+    ],
+    [
+     "PrismAD",
+     7.279
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     5.422
+    ],
+    [
+     "KNN_MeanRef",
+     6.495
+    ],
+    [
+     "PrismAD",
+     8.088
+    ]
+   ],
+   "kendall": 0.870967741935484
+  }
+ },
+ "B_not_eva|vuspr_40_250": {
+  "series": 520,
+  "pairs": 16441,
+  "groups": 19,
+  "hit": 80,
+  "share": 0.15384615384615385,
+  "ci95_cluster": [
+   0.07456371625863152,
+   0.26383577415492304
+  ],
+  "hit_groups": [
+   "IOPS",
+   "MITDB",
+   "SMD",
+   "UCR",
+   "WSD",
+   "YAHOO"
+  ],
+  "share_macro": 0.11971832908617411,
+  "share_worst_tie": 0.1596153846153846,
+  "share_best_tie": 0.14807692307692308,
+  "any_loss": 0.24615384615384617,
+  "loss_median": 0.0,
+  "loss_max": 0.3848278016525215,
+  "value_gap": {
+   "p50": 0.0020913481589379668,
+   "p95": 0.22768363038269712,
+   "p99": 0.5235630695841725,
+   "max": 0.9873049780330223
+  },
+  "rank_complete": {
+   "detectors": 13,
+   "coarse_first": "PrismAD",
+   "full_first": "PrismAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "PrismAD",
+     3.159
+    ],
+    [
+     "HSF_U",
+     3.359
+    ],
+    [
+     "SR",
+     5.299
+    ]
+   ],
+   "full_top3": [
+    [
+     "PrismAD",
+     3.324
+    ],
+    [
+     "HSF_U",
+     3.514
+    ],
+    [
+     "SR",
+     4.838
+    ]
+   ],
+   "kendall": 0.9487179487179485
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     4.496
+    ],
+    [
+     "KNN_MeanRef",
+     6.332
+    ],
+    [
+     "PrismAD",
+     7.311
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     5.374
+    ],
+    [
+     "KNN_MeanRef",
+     6.495
+    ],
+    [
+     "PrismAD",
+     7.763
+    ]
+   ],
+   "kendall": 0.931451612903226
+  }
+ },
+ "B_never_named|rangeF1_100": {
+  "series": 123,
+  "pairs": 3911,
+  "groups": 6,
+  "hit": 3,
+  "share": 0.024390243902439025,
+  "ci95_cluster": [
+   0.0,
+   0.25
+  ],
+  "hit_groups": [
+   "LTDB",
+   "UCR"
+  ],
+  "share_macro": 0.17543859649122806,
+  "share_worst_tie": 0.024390243902439025,
+  "share_best_tie": 0.024390243902439025,
+  "any_loss": 0.04878048780487805,
+  "loss_median": 0.0,
+  "loss_max": 0.13711502527666608,
+  "value_gap": {
+   "p50": 0.0008593249457164772,
+   "p95": 0.25445027140844234,
+   "p99": 0.5,
+   "max": 0.8823529411764706
+  },
+  "rank_complete": {
+   "detectors": 25,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     7.598
+    ],
+    [
+     "HSF_U",
+     8.037
+    ],
+    [
+     "SR",
+     8.35
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     7.037
+    ],
+    [
+     "HSF_U",
+     8.106
+    ],
+    [
+     "SR",
+     8.459
+    ]
+   ],
+   "kendall": 0.8781314407318438
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "KNN_MeanRef",
+   "first_changes": true,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     9.679
+    ],
+    [
+     "KNN_MeanRef",
+     10.199
+    ],
+    [
+     "HSF_U",
+     10.39
+    ]
+   ],
+   "full_top3": [
+    [
+     "KNN_MeanRef",
+     8.764
+    ],
+    [
+     "MSGeomAD",
+     9.098
+    ],
+    [
+     "HSF_U",
+     10.573
+    ]
+   ],
+   "kendall": 0.866935483870968
+  }
+ },
+ "B_never_named|vuspr_tsb_250": {
+  "series": 123,
+  "pairs": 3911,
+  "groups": 6,
+  "hit": 9,
+  "share": 0.07317073170731707,
+  "ci95_cluster": [
+   0.0,
+   0.12605042016806722
+  ],
+  "hit_groups": [
+   "UCR",
+   "YAHOO"
+  ],
+  "share_macro": 0.03036864312680435,
+  "share_worst_tie": 0.08130081300813008,
+  "share_best_tie": 0.07317073170731707,
+  "any_loss": 0.2032520325203252,
+  "loss_median": 0.0,
+  "loss_max": 0.20343544621901552,
+  "value_gap": {
+   "p50": 0.0019073209130717195,
+   "p95": 0.24929378531073443,
+   "p99": 0.291666666666668,
+   "max": 0.812308332352929
+  },
+  "rank_complete": {
+   "detectors": 25,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     4.081
+    ],
+    [
+     "PrismAD",
+     5.435
+    ],
+    [
+     "HSF_U",
+     5.663
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     6.037
+    ],
+    [
+     "PrismAD",
+     6.821
+    ],
+    [
+     "HSF_U",
+     7.443
+    ]
+   ],
+   "kendall": 0.8666666666666665
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     4.98
+    ],
+    [
+     "PrismAD",
+     6.801
+    ],
+    [
+     "HSF_U",
+     7.037
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     7.715
+    ],
+    [
+     "PrismAD",
+     8.707
+    ],
+    [
+     "KNN_MeanRef",
+     9.297
+    ]
+   ],
+   "kendall": 0.8548387096774194
+  }
+ },
+ "B_never_named|vuspr_256_250": {
+  "series": 123,
+  "pairs": 3911,
+  "groups": 6,
+  "hit": 9,
+  "share": 0.07317073170731707,
+  "ci95_cluster": [
+   0.0,
+   0.17647058823529413
+  ],
+  "hit_groups": [
+   "UCR",
+   "YAHOO"
+  ],
+  "share_macro": 0.03492116366866533,
+  "share_worst_tie": 0.07317073170731707,
+  "share_best_tie": 0.07317073170731707,
+  "any_loss": 0.23577235772357724,
+  "loss_median": 0.0,
+  "loss_max": 0.2017211855194721,
+  "value_gap": {
+   "p50": 0.0018569371824146974,
+   "p95": 0.24254215304798876,
+   "p99": 0.2879377431906608,
+   "max": 0.8009933513063573
+  },
+  "rank_complete": {
+   "detectors": 25,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     3.846
+    ],
+    [
+     "PrismAD",
+     4.528
+    ],
+    [
+     "HSF_U",
+     5.626
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     6.118
+    ],
+    [
+     "PrismAD",
+     6.715
+    ],
+    [
+     "HSF_U",
+     7.37
+    ]
+   ],
+   "kendall": 0.8133333333333331
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     4.622
+    ],
+    [
+     "PrismAD",
+     5.541
+    ],
+    [
+     "KNN_MeanRef",
+     6.801
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     7.813
+    ],
+    [
+     "PrismAD",
+     8.585
+    ],
+    [
+     "KNN_MeanRef",
+     9.289
+    ]
+   ],
+   "kendall": 0.7689206740181666
+  }
+ },
+ "B_never_named|vuspr_40_250": {
+  "series": 123,
+  "pairs": 3911,
+  "groups": 6,
+  "hit": 14,
+  "share": 0.11382113821138211,
+  "ci95_cluster": [
+   0.0,
+   0.15126050420168066
+  ],
+  "hit_groups": [
+   "UCR",
+   "YAHOO"
+  ],
+  "share_macro": 0.04319342660448589,
+  "share_worst_tie": 0.13008130081300814,
+  "share_best_tie": 0.10569105691056911,
+  "any_loss": 0.22764227642276422,
+  "loss_median": 0.0,
+  "loss_max": 0.28813630447476857,
+  "value_gap": {
+   "p50": 0.001463955092717656,
+   "p95": 0.25,
+   "p99": 0.298078039620346,
+   "max": 0.842663284658786
+  },
+  "rank_complete": {
+   "detectors": 25,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     4.252
+    ],
+    [
+     "HSF_U",
+     5.63
+    ],
+    [
+     "PrismAD",
+     5.862
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     6.118
+    ],
+    [
+     "PrismAD",
+     6.829
+    ],
+    [
+     "HSF_U",
+     7.411
+    ]
+   ],
+   "kendall": 0.8599999999999999
+  },
+  "rank_all_failed_last": {
+   "detectors": 32,
+   "coarse_first": "MSGeomAD",
+   "full_first": "MSGeomAD",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "MSGeomAD",
+     5.183
+    ],
+    [
+     "HSF_U",
+     6.955
+    ],
+    [
+     "PrismAD",
+     7.423
+    ]
+   ],
+   "full_top3": [
+    [
+     "MSGeomAD",
+     7.797
+    ],
+    [
+     "PrismAD",
+     8.715
+    ],
+    [
+     "KNN_MeanRef",
+     9.224
+    ]
+   ],
+   "kendall": 0.8790322580645162
+  }
+ },
+ "A_all|rangeF1_100": {
+  "series": 1884,
+  "pairs": 22608,
+  "groups": 16,
+  "hit": 8,
+  "share": 0.004246284501061571,
+  "ci95_cluster": [
+   0.0,
+   0.013236705950048657
+  ],
+  "hit_groups": [
+   "GHL",
+   "KDD21",
+   "OPPORTUNITY"
+  ],
+  "share_macro": 0.003363635515587977,
+  "share_worst_tie": 0.004246284501061571,
+  "share_best_tie": 0.004246284501061571,
+  "any_loss": 0.0074309978768577496,
+  "loss_median": 0.0,
+  "loss_max": 0.0985120361986756,
+  "value_gap": {
+   "p50": 0.0,
+   "p95": 1.1102230246251565e-16,
+   "p99": 0.004214003598281919,
+   "max": 0.6666666666666666
+  },
+  "rank_complete": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.339
+    ],
+    [
+     "MP",
+     5.588
+    ],
+    [
+     "IFOREST",
+     5.98
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.327
+    ],
+    [
+     "MP",
+     5.588
+    ],
+    [
+     "IFOREST",
+     5.984
+    ]
+   ],
+   "kendall": 0.9923953268977463
+  },
+  "rank_all_failed_last": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.339
+    ],
+    [
+     "MP",
+     5.588
+    ],
+    [
+     "IFOREST",
+     5.98
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.327
+    ],
+    [
+     "MP",
+     5.588
+    ],
+    [
+     "IFOREST",
+     5.984
+    ]
+   ],
+   "kendall": 0.9923953268977463
+  }
+ },
+ "A_all|vuspr_tsb_250": {
+  "series": 1884,
+  "pairs": 22608,
+  "groups": 16,
+  "hit": 115,
+  "share": 0.061040339702760085,
+  "ci95_cluster": [
+   0.00915314366244349,
+   0.12359373083997535
+  ],
+  "hit_groups": [
+   "Daphnet",
+   "GHL",
+   "IOPS",
+   "KDD21",
+   "MGAB",
+   "OPPORTUNITY",
+   "SMD",
+   "YAHOO"
+  ],
+  "share_macro": 0.03293006649807919,
+  "share_worst_tie": 0.061040339702760085,
+  "share_best_tie": 0.061040339702760085,
+  "any_loss": 0.08492569002123142,
+  "loss_median": 0.0,
+  "loss_max": 0.4004300529488105,
+  "value_gap": {
+   "p50": 0.00028849047245450843,
+   "p95": 0.052057886229088336,
+   "p99": 0.25,
+   "max": 0.8133702177844713
+  },
+  "rank_complete": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.597
+    ],
+    [
+     "MP",
+     5.759
+    ],
+    [
+     "IFOREST",
+     6.047
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.688
+    ],
+    [
+     "MP",
+     5.839
+    ],
+    [
+     "IFOREST",
+     6.096
+    ]
+   ],
+   "kendall": 0.9393939393939392
+  },
+  "rank_all_failed_last": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.597
+    ],
+    [
+     "MP",
+     5.759
+    ],
+    [
+     "IFOREST",
+     6.047
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.688
+    ],
+    [
+     "MP",
+     5.839
+    ],
+    [
+     "IFOREST",
+     6.096
+    ]
+   ],
+   "kendall": 0.9393939393939392
+  }
+ },
+ "A_all|vuspr_256_250": {
+  "series": 1884,
+  "pairs": 22608,
+  "groups": 16,
+  "hit": 127,
+  "share": 0.06740976645435244,
+  "ci95_cluster": [
+   0.008408776025882107,
+   0.1484019133890511
+  ],
+  "hit_groups": [
+   "ECG",
+   "GHL",
+   "Genesis",
+   "IOPS",
+   "KDD21",
+   "MGAB",
+   "OPPORTUNITY",
+   "SMD",
+   "YAHOO"
+  ],
+  "share_macro": 0.0433523975822594,
+  "share_worst_tie": 0.06740976645435244,
+  "share_best_tie": 0.06740976645435244,
+  "any_loss": 0.10615711252653928,
+  "loss_median": 0.0,
+  "loss_max": 0.39049827088032174,
+  "value_gap": {
+   "p50": 0.000434097541355153,
+   "p95": 0.04740455207152542,
+   "p99": 0.24500010618982507,
+   "max": 0.7955509328012444
+  },
+  "rank_complete": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.611
+    ],
+    [
+     "MP",
+     5.682
+    ],
+    [
+     "PCA",
+     6.065
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.738
+    ],
+    [
+     "MP",
+     5.77
+    ],
+    [
+     "PCA",
+     6.123
+    ]
+   ],
+   "kendall": 0.9999999999999998
+  },
+  "rank_all_failed_last": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.611
+    ],
+    [
+     "MP",
+     5.682
+    ],
+    [
+     "PCA",
+     6.065
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.738
+    ],
+    [
+     "MP",
+     5.77
+    ],
+    [
+     "PCA",
+     6.123
+    ]
+   ],
+   "kendall": 0.9999999999999998
+  }
+ },
+ "A_all|vuspr_40_250": {
+  "series": 1884,
+  "pairs": 22608,
+  "groups": 16,
+  "hit": 111,
+  "share": 0.0589171974522293,
+  "ci95_cluster": [
+   0.010898723722663805,
+   0.11253019082788987
+  ],
+  "hit_groups": [
+   "Daphnet",
+   "GHL",
+   "IOPS",
+   "KDD21",
+   "MGAB",
+   "OPPORTUNITY",
+   "SMD",
+   "YAHOO"
+  ],
+  "share_macro": 0.033513354928063954,
+  "share_worst_tie": 0.0589171974522293,
+  "share_best_tie": 0.0589171974522293,
+  "any_loss": 0.0875796178343949,
+  "loss_median": 0.0,
+  "loss_max": 0.3965823675625218,
+  "value_gap": {
+   "p50": 0.000255380431990207,
+   "p95": 0.05165162416796268,
+   "p99": 0.2544773364956692,
+   "max": 0.8369369001102018
+  },
+  "rank_complete": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.576
+    ],
+    [
+     "MP",
+     5.794
+    ],
+    [
+     "IFOREST",
+     6.006
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.653
+    ],
+    [
+     "MP",
+     5.867
+    ],
+    [
+     "IFOREST",
+     6.074
+    ]
+   ],
+   "kendall": 0.9999999999999998
+  },
+  "rank_all_failed_last": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.576
+    ],
+    [
+     "MP",
+     5.794
+    ],
+    [
+     "IFOREST",
+     6.006
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.653
+    ],
+    [
+     "MP",
+     5.867
+    ],
+    [
+     "IFOREST",
+     6.074
+    ]
+   ],
+   "kendall": 0.9999999999999998
+  }
+ },
+ "A_not_measured_before|rangeF1_100": {
+  "series": 1756,
+  "pairs": 21072,
+  "groups": 14,
+  "hit": 8,
+  "share": 0.004555808656036446,
+  "ci95_cluster": [
+   0.0,
+   0.013766131410937478
+  ],
+  "hit_groups": [
+   "GHL",
+   "KDD21",
+   "OPPORTUNITY"
+  ],
+  "share_macro": 0.004152953529395507,
+  "share_worst_tie": 0.004555808656036446,
+  "share_best_tie": 0.004555808656036446,
+  "any_loss": 0.00683371298405467,
+  "loss_median": 0.0,
+  "loss_max": 0.0985120361986756,
+  "value_gap": {
+   "p50": 0.0,
+   "p95": 1.1102230246251565e-16,
+   "p99": 0.0038596456079263517,
+   "max": 0.6666666666666666
+  },
+  "rank_complete": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.262
+    ],
+    [
+     "MP",
+     5.554
+    ],
+    [
+     "IFOREST",
+     6.036
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.251
+    ],
+    [
+     "MP",
+     5.554
+    ],
+    [
+     "IFOREST",
+     6.041
+    ]
+   ],
+   "kendall": 0.9696969696969696
+  },
+  "rank_all_failed_last": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.262
+    ],
+    [
+     "MP",
+     5.554
+    ],
+    [
+     "IFOREST",
+     6.036
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.251
+    ],
+    [
+     "MP",
+     5.554
+    ],
+    [
+     "IFOREST",
+     6.041
+    ]
+   ],
+   "kendall": 0.9696969696969696
+  }
+ },
+ "A_not_measured_before|vuspr_tsb_250": {
+  "series": 1756,
+  "pairs": 21072,
+  "groups": 14,
+  "hit": 106,
+  "share": 0.06036446469248292,
+  "ci95_cluster": [
+   0.008327762152397819,
+   0.12529304806030597
+  ],
+  "hit_groups": [
+   "Daphnet",
+   "GHL",
+   "IOPS",
+   "KDD21",
+   "OPPORTUNITY",
+   "SMD",
+   "YAHOO"
+  ],
+  "share_macro": 0.029984838320723208,
+  "share_worst_tie": 0.06036446469248292,
+  "share_best_tie": 0.06036446469248292,
+  "any_loss": 0.08485193621867881,
+  "loss_median": 0.0,
+  "loss_max": 0.3691445080474416,
+  "value_gap": {
+   "p50": 0.0002898385278239102,
+   "p95": 0.05355844623386397,
+   "p99": 0.25,
+   "max": 0.8133702177844713
+  },
+  "rank_complete": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.533
+    ],
+    [
+     "MP",
+     5.672
+    ],
+    [
+     "PCA",
+     6.112
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.629
+    ],
+    [
+     "MP",
+     5.759
+    ],
+    [
+     "PCA",
+     6.143
+    ]
+   ],
+   "kendall": 0.9696969696969696
+  },
+  "rank_all_failed_last": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.533
+    ],
+    [
+     "MP",
+     5.672
+    ],
+    [
+     "PCA",
+     6.112
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.629
+    ],
+    [
+     "MP",
+     5.759
+    ],
+    [
+     "PCA",
+     6.143
+    ]
+   ],
+   "kendall": 0.9696969696969696
+  }
+ },
+ "A_not_measured_before|vuspr_256_250": {
+  "series": 1756,
+  "pairs": 21072,
+  "groups": 14,
+  "hit": 120,
+  "share": 0.0683371298405467,
+  "ci95_cluster": [
+   0.006786708766346776,
+   0.15343915343915343
+  ],
+  "hit_groups": [
+   "GHL",
+   "Genesis",
+   "IOPS",
+   "KDD21",
+   "OPPORTUNITY",
+   "SMD",
+   "YAHOO"
+  ],
+  "share_macro": 0.043036735810369695,
+  "share_worst_tie": 0.0683371298405467,
+  "share_best_tie": 0.0683371298405467,
+  "any_loss": 0.10763097949886105,
+  "loss_median": 0.0,
+  "loss_max": 0.3373589498689129,
+  "value_gap": {
+   "p50": 0.00043982387780121257,
+   "p95": 0.04829542337102721,
+   "p99": 0.24254215304798876,
+   "max": 0.7955509328012444
+  },
+  "rank_complete": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.549
+    ],
+    [
+     "MP",
+     5.595
+    ],
+    [
+     "PCA",
+     6.093
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.68
+    ],
+    [
+     "MP",
+     5.687
+    ],
+    [
+     "PCA",
+     6.149
+    ]
+   ],
+   "kendall": 0.9999999999999998
+  },
+  "rank_all_failed_last": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.549
+    ],
+    [
+     "MP",
+     5.595
+    ],
+    [
+     "PCA",
+     6.093
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.68
+    ],
+    [
+     "MP",
+     5.687
+    ],
+    [
+     "PCA",
+     6.149
+    ]
+   ],
+   "kendall": 0.9999999999999998
+  }
+ },
+ "A_not_measured_before|vuspr_40_250": {
+  "series": 1756,
+  "pairs": 21072,
+  "groups": 14,
+  "hit": 103,
+  "share": 0.058656036446469245,
+  "ci95_cluster": [
+   0.010553899979003129,
+   0.11316606956041135
+  ],
+  "hit_groups": [
+   "Daphnet",
+   "GHL",
+   "IOPS",
+   "KDD21",
+   "OPPORTUNITY",
+   "SMD",
+   "YAHOO"
+  ],
+  "share_macro": 0.03108992851517466,
+  "share_worst_tie": 0.058656036446469245,
+  "share_best_tie": 0.058656036446469245,
+  "any_loss": 0.08769931662870159,
+  "loss_median": 0.0,
+  "loss_max": 0.3426298000666631,
+  "value_gap": {
+   "p50": 0.0002586495499767114,
+   "p95": 0.05284413426181798,
+   "p99": 0.2559974271058823,
+   "max": 0.8369369001102018
+  },
+  "rank_complete": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.508
+    ],
+    [
+     "MP",
+     5.697
+    ],
+    [
+     "PCA",
+     6.08
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.589
+    ],
+    [
+     "MP",
+     5.774
+    ],
+    [
+     "PCA",
+     6.11
+    ]
+   ],
+   "kendall": 0.9696969696969696
+  },
+  "rank_all_failed_last": {
+   "detectors": 12,
+   "coarse_first": "NORMA",
+   "full_first": "NORMA",
+   "first_changes": false,
+   "coarse_top3": [
+    [
+     "NORMA",
+     4.508
+    ],
+    [
+     "MP",
+     5.697
+    ],
+    [
+     "PCA",
+     6.08
+    ]
+   ],
+   "full_top3": [
+    [
+     "NORMA",
+     4.589
+    ],
+    [
+     "MP",
+     5.774
+    ],
+    [
+     "PCA",
+     6.11
+    ]
+   ],
+   "kendall": 0.9696969696969696
+  }
+ },
+ "DECISION_revive_rangeF1_eva350": {
+  "c1_first_changes": false,
+  "c2_loss": false,
+  "revived": false
+ }
+}
