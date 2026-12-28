@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 (unreleased)
+## 0.4.0 (2026-12-28)
 
 ### Added
 - `sparse_vus.range_sweep.range_metrics`: flat range precision, recall and F1 at every threshold in one sweep, with
