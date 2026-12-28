@@ -1,8 +1,8 @@
-"""Report one independently audited PR-engine run; never pool different runs.
+"""Report one script-verified PR-engine run; never pool different runs.
 
 No metric execution, archive reads, or new bootstrap resampling occurs here.
 Point estimates and all negative cases are reconstructed from the bound raw
-records; confidence intervals come only from the completed independent audit.
+records; confidence intervals come only from the completed audit script output.
 """
 from __future__ import annotations
 
@@ -233,7 +233,7 @@ def build_report(run, *, audit_path=None, root=ROOT):
             "bootstrap": p["bootstrap"], "groups": output_groups,
             "limitations": [*audited["limitations"],
                 "Ratios use paired within-run case medians; values above one favor the named reference. No cross-run or cross-version times are pooled.",
-                "Family-cluster CIs describe case variation, not uncertainty from only three timing repetitions; intervals are copied from the bound independent audit.",
+                "Family-cluster CIs describe case variation, not uncertainty from only three timing repetitions; intervals are copied from the bound audit script output.",
                 "The fastest eligible PR-only exhaustive comparator is a post-protocol per-case oracle diagnostic. It has no confidence intervals and does not change the frozen decisions.",
                 "Benchopt and paired controls compute ROC and PR; matched PR-only controls isolate the extra-work confound.",
                 "The 308-series policy holdout belongs to the previously studied corpus and the same families; it is not a new external-domain dataset.",
@@ -243,7 +243,7 @@ def build_report(run, *, audit_path=None, root=ROOT):
 
 def markdown(report):
     lines = [f"# PR-engine report: {report['run_label']}", "",
-             f"Independent audit: **PASS**. {report['cases']} cases, {report['series']} series, {report['families']} families.", "",
+             f"Audit script: **PASS**. {report['cases']} cases, {report['series']} series, {report['families']} families.", "",
              "Speed ratios are comparator time / radix_pr time; values above 1 favor radix_pr. All timing summaries use three-repetition case medians. Brackets contain audited 95% family-cluster intervals.", ""]
     for name, decision in report["decisions"].items():
         lines += [f"- **{name}: {'PASS' if decision['passes'] else 'FAIL'}** at L={decision['width']}; reference `{decision['reference']}`, controls: "

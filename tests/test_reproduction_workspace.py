@@ -37,7 +37,7 @@ def test_new_workspace_copies_complete_historical_inventory_and_anchors(tmp_path
     for name in ("src", "tests", "experiments", "docs", ".github"):
         (root / name).mkdir(parents=True)
     for name in ("pyproject.toml", "README.md", "LICENSE", "THIRD_PARTY.md", "CITATION.cff", ".gitignore",
-                 "paper/main.tex", "artifacts/mechanism_protocol.json", "artifacts/external_supplement_protocol.json"):
+                 "paper/preprint/main.tex", "artifacts/mechanism_protocol.json", "artifacts/external_supplement_protocol.json"):
         put(root, name, b"fixture\n")
     historical = snapshot(root)
     outside = tmp_path / "cached-inputs"

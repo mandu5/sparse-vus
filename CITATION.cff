@@ -1,16 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this implementation or its research artifact, please cite this repository and the original VUS papers listed in THIRD_PARTY.md."
 type: software
-title: "Sparse VUS: Support-Sensitive Exact VUS Evaluation"
+title: "Sparse VUS: Exact All-Threshold VUS and Range F1 for Time-Series Anomaly Detection"
 authors:
   - family-names: "Ko"
     given-names: "Youngmin"
-version: 0.3.0
-date-released: 2026-10-21
+    affiliation: "Independent Researcher"
+version: 0.4.0
+date-released: 2026-12-28
 url: "https://github.com/mandu5/sparse-vus"
 repository-code: "https://github.com/mandu5/sparse-vus"
 license: MIT
-abstract: "Exact scalar VUS evaluation through support-event elimination and fixed-width radix preparation, with matched dense controls, numerical audits, and reproducible public-score experiments in two CPU environments."
+abstract: "Exact all-threshold VUS and range F1 for time-series anomaly detection, with matched controls, numerical audits, and a pre-specified study of when threshold grids change detector choice."
 keywords:
   - time-series
   - anomaly-detection

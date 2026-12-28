@@ -65,7 +65,7 @@ Observed with NumPy 1.26.4 / PyTorch 2.10.0 on CPU:
 - **Matching physical radius still differs:** on that seven-point input, FF slope 2 has distance-one weight `0.8535534143447876`, while original width 4 has `sqrt(.75)=0.8660254037844386`. Their single-width PRs are `0.8829716444015503` and `0.8925296679207713`. Hence a width rescaling alone is insufficient.
 - **Memory approximation:** a single anomaly at index 2, prediction only at index 4, slopes 0/1/2. Calling the unchanged existence function with a large memory allowance yields `[0,0,1]`; forcing its documented low-memory branch yields `[0,.5,1]`. This shows an actual intermediate-width change, not only a floating-point discrepancy. The probe changes the allowance for the internal function to exercise both branches; it does not claim the small full input triggers fallback under normal RAM availability.
 
-The combined scoped run passed **17 tests** (one third-party dateutil deprecation warning). This is not a claim that the whole evolving research branch was tested by this agent. No GPU execution or timing evidence was obtained.
+The combined scoped run passed **17 tests** (one third-party dateutil deprecation warning). No GPU execution or timing evidence was obtained.
 
 ## What remains unknown
 

@@ -1,6 +1,6 @@
 # PR-engine report: v2 development
 
-Independent audit: **PASS**. 126 cases, 42 series, 23 families.
+Audit script: **PASS**. 126 cases, 42 series, 23 families.
 
 Speed ratios are comparator time / radix_pr time; values above 1 favor radix_pr. All timing summaries use three-repetition case medians. Brackets contain audited 95% family-cluster intervals.
 
@@ -116,7 +116,7 @@ The JSON includes all four reference methods, every comparator, complete negativ
 - Floating-point containment is numerical, not formal outward rounding.
 - Retained curve bytes exclude other working arrays; this is not peak memory.
 - Ratios use paired within-run case medians; values above one favor the named reference. No cross-run or cross-version times are pooled.
-- Family-cluster CIs describe case variation, not uncertainty from only three timing repetitions; intervals are copied from the bound independent audit.
+- Family-cluster CIs describe case variation, not uncertainty from only three timing repetitions; intervals are copied from the bound audit script output.
 - The fastest eligible PR-only exhaustive comparator is a post-protocol per-case oracle diagnostic. It has no confidence intervals and does not change the frozen decisions.
 - Benchopt and paired controls compute ROC and PR; matched PR-only controls isolate the extra-work confound.
 - The 308-series policy holdout belongs to the previously studied corpus and the same families; it is not a new external-domain dataset.

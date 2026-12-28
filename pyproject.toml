@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sparse-vus"
-version = "0.3.0"
-description = "Support-sensitive exact VUS evaluation with binary64 radix preparation"
+version = "0.4.0"
+description = "Exact all-threshold VUS and range F1 for time-series anomaly detection"
 readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">=3.10"

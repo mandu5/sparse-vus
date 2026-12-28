@@ -1,0 +1,714 @@
+[
+{
+"series": "ECG/MBA_ECG14046_data.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "KDD21/079_UCR_Anomaly_DISTORTEDresperation2_30000_168250_168250.out",
+"skip": "single class or non-binary label"
+},
+{
+"series": "KDD21/108_UCR_Anomaly_NOISEresperation2_30000_168250_168250.out",
+"skip": "single class or non-binary label"
+},
+{
+"series": "KDD21/187_UCR_Anomaly_resperation2_30000_168250_168250.out",
+"skip": "single class or non-binary label"
+},
+{
+"series": "NAB/NAB_data_CloudWatch_7.out",
+"skip": "single class or non-binary label"
+},
+{
+"series": "NAB/NAB_data_art0_0.out",
+"skip": "single class or non-binary label"
+},
+{
+"series": "NAB/NAB_data_art0_1.out",
+"skip": "single class or non-binary label"
+},
+{
+"series": "NAB/NAB_data_art0_2.out",
+"skip": "single class or non-binary label"
+},
+{
+"series": "NAB/NAB_data_art0_3.out",
+"skip": "missing NORMA"
+},
+{
+"series": "NAB/NAB_data_art0_4.out",
+"skip": "single class or non-binary label"
+},
+{
+"series": "NASA-MSL/C-1.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/C-1.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/C-2.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/C-2.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/D-14.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/D-14.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/D-15.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/D-15.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/D-16.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/D-16.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/F-4.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/F-4.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/F-5.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/F-5.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/F-7.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/F-7.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/F-8.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/F-8.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-1.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-1.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-2.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-2.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-3.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-3.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-4.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-4.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-5.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-5.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-6.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-6.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-7.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/M-7.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/P-10.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/P-10.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/P-11.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/P-11.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/P-14.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/P-14.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/P-15.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/P-15.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/S-2.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/S-2.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/T-12.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/T-12.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/T-13.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/T-13.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/T-4.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/T-4.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/T-5.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/T-5.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/T-8.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/T-8.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/T-9.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-MSL/T-9.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-1.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-1.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-2.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-2.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-3.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-3.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-4.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-4.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-5.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-5.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-6.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-6.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-7.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-7.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-8.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-8.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-9.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/A-9.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/B-1.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/B-1.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-1.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-1.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-11.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-11.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-12.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-12.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-13.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-13.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-2.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-2.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-3.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-3.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-4.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-4.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-5.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-5.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-6.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-6.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-7.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-7.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-8.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-8.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-9.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/D-9.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-1.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-1.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-10.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-10.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-11.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-11.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-12.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-12.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-13.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-13.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-2.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-2.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-3.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-3.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-4.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-4.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-5.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-5.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-6.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-6.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-7.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-7.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-8.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-8.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-9.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/E-9.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/F-1.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/F-1.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/F-2.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/F-2.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/F-3.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/F-3.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/G-1.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/G-1.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/G-2.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/G-2.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/G-3.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/G-3.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/G-4.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/G-4.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/G-6.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/G-6.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/G-7.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/G-7.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/P-1.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/P-1.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/P-2.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/P-2.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/P-3.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/P-3.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/P-4.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/P-4.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/P-7.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/P-7.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/R-1.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/R-1.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/S-1.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/S-1.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/T-1.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/T-1.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/T-2.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/T-2.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/T-3.test.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "NASA-SMAP/T-3.train.out",
+"skip": "missing AE,CNN,HBOS,IFOREST,IFOREST1,LOF,LSTM,MP,NORMA,OCSVM,PCA,POLY"
+},
+{
+"series": "SMD/machine-2-8.test.csv@18.out",
+"skip": "missing NORMA"
+},
+{
+"series": "SMD/machine-2-8.test.csv@29.out",
+"skip": "missing NORMA"
+},
+{
+"series": "SMD/machine-3-7.test.csv@17.out",
+"skip": "missing NORMA"
+},
+{
+"series": "YAHOO/Yahoo_A1real_35_data.out",
+"skip": "single class or non-binary label"
+},
+{
+"series": "YAHOO/Yahoo_A1real_59_data.out",
+"skip": "single class or non-binary label"
+},
+{
+"series": "YAHOO/Yahoo_A1real_64_data.out",
+"skip": "single class or non-binary label"
+}
+]

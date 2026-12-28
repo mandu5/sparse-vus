@@ -8,8 +8,15 @@ assumptions: `n` is sequence length, `L` the maximum buffer width, and `Q` the
 number of positions in maximum expanded anomaly support. Complete global
 score ties and the integral contributions of omitted events are preserved.
 
+**What is new in v0.4.0:** exact range F1 over every threshold
+(`sparse_vus.range_sweep`), a matched 250-threshold control
+(`sparse_vus.sampling`), and a study of when the usual threshold grids change
+which detector is chosen, on 50,002 series and detector pairs. See
+[the results below](#when-does-the-threshold-grid-matter-v040) and the
+[changelog](CHANGELOG.md).
+
 **[v0.3.0 research release](https://github.com/mandu5/sparse-vus/releases/tag/v0.3.0).**
-Both the Linux and Mac v3 holdouts are complete, with independent audits
+Both the Linux and Mac v3 holdouts are complete, with checks by `audit_pr_engine.py`
 passing all 924 tasks on each platform. The release contains verified Python
 packages, the working manuscript, research and computational archives, and
 SHA-256 provenance. [Release CI](https://github.com/mandu5/sparse-vus/actions/runs/39538283378)
@@ -21,15 +28,14 @@ The target is a pinned official VUS definition, including dynamic label mass
 and expanded-interval existence. The contribution is its exact support-event
 representation and composition with existing ranking techniques. See the
 [event proof](docs/theory.md), [radix argument and prior techniques](docs/radix_prior_art_20261021.md),
-[attribution and licenses](THIRD_PARTY.md), and [working manuscript source](paper/main.tex).
+[attribution and licenses](THIRD_PARTY.md), and [preprint source](paper/preprint/main.tex).
 
 ## Install and use the exact radix APIs
 
-Use the v0.3.0 release for these entry points. Numerical CI covers Python
-3.11 and 3.12.
+Numerical CI covers Python 3.11 and 3.12.
 
 ```bash
-git clone --branch v0.3.0 --depth 1 https://github.com/mandu5/sparse-vus.git
+git clone --branch v0.4.0 --depth 1 https://github.com/mandu5/sparse-vus.git
 cd sparse-vus
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -71,7 +77,89 @@ available as `sparse_vus.sparse_vus` (NumPy) or
 `sparse_vus.compiled.sparse_vus_jit` (Numba), both returning `(ROC, PR)`.
 `Q` counts positions, not distinct scores.
 
+### Exact range F1
+
+```python
+import numpy as np
+from sparse_vus.range_sweep import range_metrics
+
+thresholds = np.unique(scores)          # every distinct score; a point is flagged when score > t
+precision, recall, f1 = range_metrics("sweep", labels, scores, thresholds, alpha=0.2).T
+best = f1.max()
+```
+
+This is flat range precision and recall with reciprocal cardinality. Pass
+`tsb_compat=True` to reproduce the TSB-AD range parser when a threshold flags
+every point.
+
+## When does the threshold grid matter? (v0.4.0)
+
+Many benchmarks evaluate a small grid of thresholds instead of all of them. We
+asked how often that makes you pick a worse detector. The
+[protocol](experiments/scale_v040/PROTOCOL.md) was fixed and hashed before any
+metric was computed: 870 TSB-AD-U series with 32 detectors (27,394 of 27,840 pairs
+finished within the limits) and 1,884 MSAD series with 12 public detector scores
+(22,608 pairs). A loss is the best all-threshold value minus the all-threshold
+value of the detector the grid picked. The table counts series that lose at
+least 0.01.
+
+| Grid | TSB-AD-U evaluation list (350) | TSB-AD-U all (870) | MSAD (1,884) |
+|---|---:|---:|---:|
+| Range F1, 100 thresholds | 8.6% [5.3, 13.7] | 6.8% [4.5, 11.0] | 0.4% [0.0, 1.3] |
+| VUS-PR, 250 thresholds, TSB-AD width | 6.3% [2.1, 10.0] | 11.8% [4.0, 20.5] | 6.1% [0.9, 12.4] |
+| VUS-PR, 250 thresholds, L=256 | 5.4% [1.3, 9.5] | 7.8% [1.5, 13.8] | 6.7% [0.8, 14.8] |
+| VUS-PR, 250 thresholds, L=40 | 7.4% [2.5, 11.2] | 12.2% [5.4, 18.0] | 5.9% [1.1, 11.3] |
+
+Brackets are 95% intervals that resample dataset groups.
+
+- **The bar we set in advance was not met.** For range F1 on the evaluation list
+  it was 10% of series in three groups, or a new first place in mean rank. The
+  share is 8.6%, and the first place is the same among the 13 detectors that
+  scored all 350 series. If failed pairs are ranked last and all 32 detectors
+  are included, two detectors with close mean ranks swap first place. Rerunning 86 pairs that had hit the CPU limit,
+  on a quiet machine, recovered 39 and changed none of the shares above.
+- **For VUS-PR the losses sit in series with rare anomalies.** In an analysis made
+  after the registered one, 100 of 103 losses of at least 0.01 on TSB-AD-U and 111 of 115 on MSAD are in series where
+  anomalous points are under 1% of the length, so that 250 rank-spaced
+  thresholds are expected to hit them fewer than 2.5 times. Use all thresholds
+  there. At or above 1%, the grid lost on 3 of 288 and 4 of 1,099 series.
+- **A finer grid also helps.** On the 870 series the share with a loss falls from 11.8%
+  at 250 thresholds to 3.8% at 1,000 and 1.6% at 2,000.
+- MSAD scores have two decimals, so 100 thresholds nearly enumerate them and its
+  range F1 row is a weak test. The two corpora share raw sources and are not
+  independent.
+
+### Speed next to FastVUS
+
+[FastVUS](https://arxiv.org/abs/2611.30385) computes a related metric with a different buffer rule, so its values differ
+by definition; neither is wrong. We timed both on 200 pairs, including 14 period variants, spread over all lengths (one thread, warm, median of
+three, our `L=256` against its `L=128` per side). The table gives FastVUS time divided by ours, PR only, with every
+threshold on our side.
+
+| FastVUS thresholds | Short (1,000 to 2,430) | Middle (2,499 to 18,381) | Long (20,000 to 650,000) |
+|---|---:|---:|---:|
+| 250 | 2.92 [2.78, 3.13] | 2.24 [2.17, 2.39] | 1.73 [1.46, 1.94] |
+| 2,000 (its default) | 4.79 [4.08, 6.06] | 2.57 [2.43, 3.13] | 2.12 [1.75, 2.77] |
+| all | 4.74 [4.10, 6.16] | 2.67 [2.37, 2.98] | 2.20 [1.65, 2.49] |
+
+- Our evaluator is faster in every cell, which was the condition fixed in advance for using that word. These are
+  ratios between implementations: ours is compiled with Numba, FastVUS is NumPy. Its GPU version was not measured.
+- It is not faster on every pair: FastVUS with 250 thresholds won on 13 of 200.
+- Both are cheap. The median call takes 1.6 ms here and 4.1 ms for default FastVUS; the original implementation with
+  250 thresholds, which computes ROC and PR together, took 1.2 s on 40 pairs of length at most 20,000.
+- FastVUS at its default is already close to its own exact value (largest error 0.002). At 250 its largest error
+  is 0.07, against 0.73 for the 250-threshold rank grid in the table above. The selection losses above are about
+  that rank grid, not about FastVUS.
+- Five all-threshold FastVUS runs were skipped because their arrays would exceed 1.5 GB. The laptop ran other jobs
+  (load 3.4 at the median, 4.3 at most).
+
+Summaries are in [results/scale_v040](results/scale_v040), code in
+[experiments/scale_v040](experiments/scale_v040).
+
 ## V3 holdout: audited Linux and Mac results
+
+In the frozen protocols and receipts, “independently audited” refers to
+recomputing results with [the audit script](experiments/audit_pr_engine.py).
 
 The frozen workload contains **308 series from 17 represented families** of
 the original 23-family corpus, with the same three released model score vectors.
@@ -91,7 +179,7 @@ recorded an unrelated worker at roughly 100% CPU. That snapshot does not establi
 continuous load throughout the run. Each platform is reported separately;
 earlier versions and cross-platform times are never pooled.
 
-| Platform | Independent audit | Exact-radix primary decision | Maximum exact PR discrepancy |
+| Platform | Script audit | Exact-radix primary decision | Maximum exact PR discrepancy |
 |---|---|---|---:|
 | Hosted Linux x86_64 | PASS, all 924 tasks | PASS | 1.3322676295501878e-15 |
 | Mac arm64 | PASS, all 924 tasks | PASS | 1.5543122344752192e-15 |
@@ -161,12 +249,12 @@ acceptance.
 
 See the complete [Linux report](artifacts/reproductions/linux-pr-engine-39523992616/report.md),
 [machine-readable report](artifacts/reproductions/linux-pr-engine-39523992616/report.json),
-[independent audit](artifacts/reproductions/linux-pr-engine-39523992616/audit.json),
+[script audit](artifacts/reproductions/linux-pr-engine-39523992616/audit.json),
 [raw task records](artifacts/reproductions/linux-pr-engine-39523992616/measurements.jsonl),
 and [report CI receipt](artifacts/reproductions/linux-pr-engine-39523992616/report-ci-receipt.json).
 The corresponding Mac [report](artifacts/pr-engine/mac-holdout/report.md),
 [machine-readable report](artifacts/pr-engine/mac-holdout/report.json),
-[independent audit](artifacts/pr-engine/mac-holdout/audit.json), and
+[script audit](artifacts/pr-engine/mac-holdout/audit.json), and
 [raw task records](artifacts/pr-engine/mac-holdout/measurements.jsonl) retain all cases.
 The [Linux environment receipt](artifacts/reproductions/linux-pr-engine-39523992616/environment.json)
 and [Mac environment receipt](artifacts/pr-engine/mac-holdout/environment.json)
@@ -212,8 +300,7 @@ is **1.65× higher on macOS and 1.49× higher on Linux**. Positive median speed
 ratios occur only at width 300, and total time is still higher there. The
 fixed-tolerance selector is also slower in the median at all tested widths.
 These optional methods support investigation; fewer width queries do not
-imply lower runtime. See the [complete selection results](artifacts/advancement/selection-analysis/analysis.json)
-and [scientific assessment](docs/scientific_review_20261020.md).
+imply lower runtime. See the [complete selection results](artifacts/advancement/selection-analysis/analysis.json).
 
 The first compiled call includes JIT initialization. Inputs must be finite,
 one-dimensional score values, binary labels with both classes, and a
@@ -234,14 +321,12 @@ python experiments/dtaianomaly_adapter.py --fetch
 python experiments/fast_vus_adapter.py --fetch
 python experiments/benchopt_vus_adapter.py --fetch
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 python -m pytest -q
-python experiments/independent_review_check.py
 ```
 
 The main suite includes 1,000 distinct randomized cases, six structured edge
 cases, input validation, independently implemented dense baselines, sampled
 threshold checks, and a real compiled dtaianomaly adapter. Test counts are
-not counts of independent datasets. A separately authored in-session AI check
-also exercised 1,960 exhaustive tiny-domain cases and 120 additional randomized cases.
+not counts of independent datasets.
 
 ## Reconstruct the completed v3 reports
 
@@ -358,11 +443,13 @@ Machine-readable outcomes live in `artifacts/public_benchmark_receipt.json`
 and `artifacts/analysis_summary.json`; individual paired measurements are in
 `artifacts/public_benchmark.jsonl`. The artifact verification gate enforces finite
 results and numerical agreement, including all external baselines.
-The manuscript reports dense-support slowdowns, approximation error, ranking
+The v0.3.0 manuscript reports dense-support slowdowns, approximation error, ranking
 reversals, and the external-comparison scope. A faster synthetic case alone
 does not establish a better algorithm on every real input.
 
-Public Sylligardos-attributed FF-VUS CPU/GPU code has been located. Its native
+Public FF-VUS CPU/GPU code by Sylligardos and co-authors was already available on
+1 December 2025, before this repository, and is now published as
+[FastVUS](https://arxiv.org/abs/2611.30385). Its native
 metric differs from this pinned target, so it is relevant acceleration prior
 art but is not an exact-target timing comparator. The public code does not
 establish which revision produced the workshop's reported speedups. See the
@@ -371,10 +458,19 @@ The public Go `adscore` implementation was executed natively,
 but computes different semantics and is not used as an exact-target speed
 baseline. See `artifacts/native_go_audit.json`.
 
-## Build the manuscript
+## Build the preprint and regenerate earlier results
+
+Build the [preprint](paper/preprint/main.tex) from the recorded summaries:
+
+```bash
+out=$(mktemp -d)
+r=results/scale_v040
+python paper/preprint/build_scale_tex.py "$r/summary.json" "$r/bench_summary.json" "$out" "$r/when.json"
+paper/preprint/build.sh "$out/pdf" "$out"
+```
 
 To regenerate the v3 two-platform fragment and figure from the complete audited
-reports, then typeset the working manuscript:
+reports:
 
 ```bash
 python experiments/build_pr_engine_paper.py \
@@ -384,8 +480,6 @@ python experiments/plot_pr_engine.py \
   --mac artifacts/pr-engine/mac-holdout/report.json \
   --linux artifacts/reproductions/linux-pr-engine-39523992616/report.json \
   --output-prefix paper/figures/pr-only-oracle-ecdf
-cd paper
-tectonic main.tex
 ```
 
 To regenerate the original v0.1.0 tables and figures from recorded measurements, fetch the
@@ -397,13 +491,6 @@ The v3 workflow instead uses [report_pr_engine.py](experiments/report_pr_engine.
 plot/manuscript builders require both complete audited v3 reports and matching
 input identities. All values are derived from the recorded reports; no new
 timings are created by these commands.
-
-The supplied PDF is a working research manuscript. Source, executable protocols,
-raw measurements, and separately authored in-session validation are included.
-The [official-format counterpart](paper/vldb.pdf) uses the same scientific
-sources and can be rebuilt with `python experiments/build_vldb.py --build`.
-Both manuscripts are unsubmitted; the [submission packet](docs/submission_packet.md)
-records the author metadata, completed checks, and remaining venue decisions.
 
 ## Reproduce the v0.2.0 follow-up
 
